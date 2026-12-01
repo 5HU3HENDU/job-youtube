@@ -83,8 +83,8 @@ Three buckets:
 
 ## Website rule — DECIDED (Shiva: "nobody should land on website, that's a YouTube traffic lost")
 
-- **NO website at all.** No companion board, no board link, no QR codes
-  (Shiva: QR looks ugly) — nothing that sends viewers to OUR site.
+- **NO website at all.** No companion board, no board link — nothing that
+  sends viewers to OUR site.
 - The live page exists only as the broadcast visual on the server, never as a
   public site. Same stay-on-YouTube rule for all five channels.
 - The job tile on screen carries COMPLETE details (post, department, vacancies,
@@ -94,19 +94,21 @@ Three buckets:
 - Description + pinned comment list the day's jobs as text (no links out);
   Shorts carry top jobs.
 
-## How viewers apply — DECIDED: short codes + description index
+## How viewers apply — DECIDED: big APPLY AT line + plain QR + code
 
-- Each job tile shows a short code (e.g. **JOB 1042**) + official site name as
-  text — nothing scannable or ugly on screen.
-- The stream description lists the day's jobs by code with their official URLs;
-  viewer notes/screenshots the code, opens the description, finds the code,
-  taps the official link to apply.
-- Fallback: official URL printed as text on the tile (works well when it's
-  short, e.g. ssc.gov.in).
+- Each job card shows a big **"APPLY AT: ssc.gov.in"** line in large type,
+  plus a plain black-and-white QR in the card's corner, linking straight to
+  that job's official apply page (static QR, one per job).
+- Each job tile also shows its short code (e.g. **JOB 1042**); the stream
+  description lists the day's jobs by code with their official URLs — viewer
+  notes/screenshots the code, opens the description, finds the code, taps the
+  official link to apply.
 - Pause + screenshot IS the capture method: pausing is per-viewer (YouTube
   live DVR — the stream continues for everyone else).
-- Future options, NOT for launch: styled/branded QR (colours + logo centre —
-  looks far better than raw QR); ultrasonic audio link (inaudible tone in
+- QR history: first OUT (Shiva: "qr looks ugly", 2 Dec) → reconsidered when the
+  apply link proved invisible on v1 → plain chosen (Shiva: "plain is fine",
+  2 Dec). Styled/branded QR considered and dropped.
+- Future options, NOT for launch: ultrasonic audio link (inaudible tone in
   stream audio carrying the link — needs an app on the viewer's phone, YouTube
   audio compression may break it).
 
@@ -127,16 +129,24 @@ Three buckets:
   for private). Private tiles also show work mode (WFH / Hybrid / Office) +
   salary.
 
-## Screen layout — PROPOSED (not yet decided)
+## Screen layout — DECIDED (v2, 2 Dec — Shiva disliked v1 as "too verbose")
 
-Hybrid: one big featured job on the left (~two-thirds of screen), fully
-readable, + a side list of the next 4–5 jobs on the right (code, post,
-department, last date) + a thin ticker along the bottom for "closing today"
-jobs. Same layout news channels use: main story + sidebar + ticker.
+Stripped down: the featured job takes almost the whole 16:9 screen, big type,
+nothing else competing with it. No sidebar, no Up Next list, no "Closing soon"
+ticker, no "Jobs this week" total box (v1 showed a made-up 23 — counts come
+only from the real feed, shown on the category chips).
 
-Alternatives considered: one job at a time full-screen (most readable, but a
-viewer joining mid-rotation sees only one job); grid of 4–6 jobs (scannable,
-but text too small on phones at 720p).
+- **Top:** category chips in a row, each with its job count (e.g. Government
+  24, Banking 12); the on-air category's chip is highlighted.
+- **Main:** one big featured job card — post, organisation, vacancies,
+  qualification, location, last date + days left, badges (incl. "Freshers
+  welcome"), short code, big APPLY AT line, plain QR in the corner.
+- **Bottom edge:** a thin, subtle progress bar filling over the job's ~25s,
+  showing when it will rotate away.
+- **Bottom right:** date + time, small and unobtrusive. **Bottom left:**
+  "Job X of Y".
+- The v1 clipping bug (fixed-height card + overflow hidden cut the badge row
+  and the apply line) is fixed by the full-width card with room to breathe.
 
 ## Rotation loop — DECIDED
 
