@@ -1,0 +1,206 @@
+# Job YouTube — Live Jobs Channel
+
+Living working plan. Edit freely — items marked **DECIDED** are Shiva's calls,
+items marked **OPEN** / **PROPOSED** are still to be picked.
+
+## The idea
+
+A YouTube Live channel that shows live job postings on screen, 8am–11pm, every day.
+No voiceover — a silent live website with visuals + sounds only. The stream is
+discovery; the viewer applies on the official job portal.
+
+Channel #1 of five planned live channels (Stock Market, Indian Politics,
+Cricket, Bollywood & Indian movies, Live Job Postings). **DECIDED 2 Dec 2026:
+jobs is channel #1** — biggest need, best audience fit (School of Freshers),
+first-mover format, year-round demand.
+
+## Format — DECIDED
+
+- **No voiceover.** Visuals + notification/trigger sounds only. Sound design is
+  the identity.
+- **Hours: 8am–11pm, 15 hours/day**, all channels.
+- **One channel at a time**, not all five at once.
+- **720p is enough** (~3 Mbps up per stream).
+- **Orientation: landscape to start** (DECIDED 2 Dec). Switching to portrait is
+  possible anytime — a config change + stream restart (a few minutes), not a
+  rebuild; cannot flip mid-stream. Decide by the device split in YouTube Studio:
+  if phones dominate, run a portrait trial for a few days and compare
+  views/watch time.
+
+## Server — DECIDED: Hetzner
+
+- Buy a cloud server (NOT Shiva's PC, NOT Muse's VM). Requirements: must
+  upgrade AND downgrade on the same service, one server for all channels, easy
+  to set up.
+- **Hetzner — picked 2 Dec** (Shiva: "I obviously want cheap one"). Rescale works
+  both ways on the same server/IP **if the disk is kept unchanged when scaling
+  up** (disk can never shrink). Every rescale re-prices at the current list
+  (Hetzner raised prices twice in 2026 — check price before each resize).
+  Console is spartan; signup has strict KYC.
+- **Location: Germany/Finland, NOT Singapore.** Singapore includes only 0.5 TB/mo
+  traffic (one channel alone uses ~0.6 TB, overage on top); EU includes 20 TB.
+  Location doesn't affect viewers — they watch YouTube, not the server.
+- **Sizing** (checked 2 Dec, verify at checkout): per channel ≈1.5 cores +
+  ~1.5 GB RAM + ~600 GB/mo upload (720p, 15h/day).
+  - 1 channel = CX22 (2 vCPU/4 GB, ~€4–5/mo, ~₹400)
+  - 2 channels = CX32 (4 vCPU/8 GB, ~€6–8/mo, ~₹600–800)
+  - 3–4 channels = CX42 (8 vCPU/16 GB, ~€10–14/mo, ~₹1,000–1,400)
+  - All five likely need CX52 (16 vCPU/32 GB, ~€19–29/mo) — confirm when we
+    get there.
+- YouTube streaming itself is free — total monthly cost is just the server.
+- Rejected: Contabo (downgrade is not a direct action — new server + manual
+  migrate + new IP); DigitalOcean (same rescale ability, cleanest console, but
+  ~6x Hetzner: $48/mo for 4 vCPU/8 GB); AWS EC2 (complex console, ~$120+/mo,
+  surprise billing) and Lightsail ($84/mo, resize = snapshot + recreate).
+
+## Pipeline
+
+- Headless Chrome/Chromium renders the live page + ffmpeg encodes 720p and
+  pushes RTMP to YouTube. Auto-restart on failure.
+- OBS Studio is the heavier alternative (scenes/audio mixing, more CPU, harder
+  to automate — and uses Chromium internally for browser source anyway).
+  Chrome + ffmpeg to start.
+- **Refresh rates:** jobs feed every 15–30 min. Stocks (other channel) fastest
+  at 10–30s in market hours; news channels every 5–15 min.
+
+## The jobs feed
+
+Three buckets:
+
+1. **Government jobs (biggest):** UPSC / SSC / IBPS / Railway / state PSCs /
+   police / teaching. No clean API — aggregate notifications the way Sarkari
+   Result does.
+2. **Private jobs via aggregator APIs:** JSearch (Google for Jobs — covers
+   LinkedIn / Indeed / Glassdoor / company pages; free tier only 200 req/mo,
+   **Pro $25/mo for 10,000 requests** is the realistic cost) or Adzuna (free
+   key, but commercial use needs written agreement after a 14-day trial).
+3. **Company career pages directly** (ATS endpoints).
+
+- **TRUST RULE: verified sources only, always link to the original posting,
+  no fake "earn from home" listings.**
+- Demand: "sarkari result" = 101M Google searches/month in India;
+  sarkariresult.com ~12.7M visits Oct 2026.
+
+## Website rule — DECIDED (Shiva: "nobody should land on website, that's a YouTube traffic lost")
+
+- **NO website at all.** No companion board, no board link, no QR codes
+  (Shiva: QR looks ugly) — nothing that sends viewers to OUR site.
+- The live page exists only as the broadcast visual on the server, never as a
+  public site. Same stay-on-YouTube rule for all five channels.
+- The job tile on screen carries COMPLETE details (post, department, vacancies,
+  qualification, last date, official site address as plain text) so a
+  screenshot captures everything; viewers screenshot and apply later directly
+  on the official portal.
+- Description + pinned comment list the day's jobs as text (no links out);
+  Shorts carry top jobs.
+
+## How viewers apply — DECIDED: short codes + description index
+
+- Each job tile shows a short code (e.g. **JOB 1042**) + official site name as
+  text — nothing scannable or ugly on screen.
+- The stream description lists the day's jobs by code with their official URLs;
+  viewer notes/screenshots the code, opens the description, finds the code,
+  taps the official link to apply.
+- Fallback: official URL printed as text on the tile (works well when it's
+  short, e.g. ssc.gov.in).
+- Pause + screenshot IS the capture method: pausing is per-viewer (YouTube
+  live DVR — the stream continues for everyone else).
+- Future options, NOT for launch: styled/branded QR (colours + logo centre —
+  looks far better than raw QR); ultrasonic audio link (inaudible tone in
+  stream audio carrying the link — needs an app on the viewer's phone, YouTube
+  audio compression may break it).
+
+## Categories — DECIDED
+
+- **Top-level labels: "Government" and "Private"** (DECIDED 2 Dec).
+- **Launch 5 — MVP** (DECIDED 2 Dec; Shiva: "Okay with these five, not happy
+  but for mvp we can"):
+  1. Government — UPSC, SSC, state PSCs
+  2. Banking — IBPS, SBI, RBI
+  3. Railway — RRB
+  4. Teaching — TET, CTET, state teacher posts
+  5. IT & Software — including Data Analyst
+- **Expansion after launch** — Police/Defence first, then Sales & Marketing,
+  Finance & Accounts, BPO & Customer Support, Healthcare, Other Private.
+- **Tile badges:** qualification (10th / 12th / Graduate / ITI / Diploma),
+  experience (Freshers welcome / 2+ yrs), location (state for govt jobs, city
+  for private). Private tiles also show work mode (WFH / Hybrid / Office) +
+  salary.
+
+## Screen layout — PROPOSED (not yet decided)
+
+Hybrid: one big featured job on the left (~two-thirds of screen), fully
+readable, + a side list of the next 4–5 jobs on the right (code, post,
+department, last date) + a thin ticker along the bottom for "closing today"
+jobs. Same layout news channels use: main story + sidebar + ticker.
+
+Alternatives considered: one job at a time full-screen (most readable, but a
+viewer joining mid-rotation sees only one job); grid of 4–6 jobs (scannable,
+but text too small on phones at 720p).
+
+## Rotation loop — DECIDED
+
+Loop through each category in order, showing every job in that category one by
+one until all its jobs are done, then move to the next category; after the last
+category, loop back to the first — continuous.
+
+- **Counts shown:** on the featured job — "Job X of Y" (position + category
+  total); per-category totals in the side list (e.g. Govt 24, Banking 12,
+  Railway 8, Teaching 15, IT 31).
+- New jobs arriving mid-loop join their category's queue and the counts update.
+- Empty categories (0 new jobs) are skipped in the rotation.
+- Featured job rotates ~every 25 seconds, newest + closing-today first.
+
+## Freshness — DECIDED
+
+- **Category-wise day cutoff: 7 days for ALL categories for now**
+  (revisitable per category later).
+- Within each category: newest first.
+- **"NEW" badge** on jobs posted in the last 24 hours.
+- **Hard rule: never show a job past its last date** (deadline filter always
+  applies, regardless of window).
+- Why 7 days not 3: Railway and Teaching can go 3 days without a new
+  notification — a 3-day window would leave categories empty.
+
+## Money (estimates — 2 Dec 2026)
+
+- Education RPM ₹80–120 per 1,000 views (long-form, mostly Indian viewers).
+- Jobs viewership benchmark: ~11 lakh/month for a typical 1 lakh–10 lakh
+  subscriber channel (Education niche median, TrendReport Nov 2026 — no
+  separate "jobs" niche exists; job channels sit in Education).
+- At typical-channel size: **~₹90k–1.3 lakh/month from ads alone**, before
+  coaching affiliates and lead-gen (where jobs money really lives).
+- Same caveats as all channels: on-demand benchmarks — a 24/7 live stream
+  earns a bit less per 1,000 views (fewer ads in a live feed) but far longer
+  watch time.
+
+## Discoverability
+
+- Live title/description/thumbnail can be edited while streaming (retitle
+  through the day with the big story).
+- **Shorts/clips cut from the stream are the main funnel** (a single endless
+  stream gets no "new upload" boost).
+- Seed audience: 14 School of Adults WhatsApp groups.
+- Consistent 8am–11pm daily schedule helps the algorithm; live streams get a
+  'Live' shelf + home-feed push.
+
+## Launch checklist
+
+1. YouTube channel verified + live streaming enabled (**24h wait** after
+   enabling) + stream key — Shiva.
+2. Hetzner account + CX22 Germany/Finland — Shiva buys, Muse sets up.
+3. Live-mode page for the channel (big tiles, auto-refresh, triggers strip,
+   sounds) — Muse.
+4. Pipeline on the server (headless Chrome + ffmpeg → YouTube RTMP,
+   auto-restart) — Muse.
+5. Data feed (see "The jobs feed") — Muse.
+6. Private test stream, then public.
+
+## Repo rules
+
+- This repo is the project source of truth. Keys (YouTube stream key, JSearch
+  API key) live in a file on the server ONLY — never in the repo, public or
+  private.
+- One commit per task — batch all changes into a single commit and push once.
+- Shiva previews the page as a link in chat (same as other builds), and on
+  YouTube once live — never via a public page.
