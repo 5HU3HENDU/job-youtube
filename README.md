@@ -94,20 +94,20 @@ Three buckets:
 - Description + pinned comment list the day's jobs as text (no links out);
   Shorts carry top jobs.
 
-## How viewers apply — DECIDED: big APPLY AT line + plain QR + code
+## How viewers apply — DECIDED: big APPLY AT line only (FINAL, 2 Dec)
 
-- Each job card shows a big **"APPLY AT: ssc.gov.in"** line in large type,
-  plus a plain black-and-white QR in the card's corner, linking straight to
-  that job's official apply page (static QR, one per job).
-- Each job tile also shows its short code (e.g. **JOB 1042**); the stream
-  description lists the day's jobs by code with their official URLs — viewer
-  notes/screenshots the code, opens the description, finds the code, taps the
-  official link to apply.
+- Each job card shows a big **"APPLY AT: ssc.gov.in"** line in large type —
+  the ONLY way to apply. Viewer screenshots the card (or notes the site),
+  goes to the official site, applies on the official portal.
 - Pause + screenshot IS the capture method: pausing is per-viewer (YouTube
-  live DVR — the stream continues for everyone else).
-- QR history: first OUT (Shiva: "qr looks ugly", 2 Dec) → reconsidered when the
-  apply link proved invisible on v1 → plain chosen (Shiva: "plain is fine",
-  2 Dec). Styled/branded QR considered and dropped.
+  live DVR — the stream continues for everyone else). Job sits on screen
+  ~25s, plenty of time to screenshot.
+- NO QR (Shiva: "I feel skip the QR"). NO job code on the card (Shiva:
+  "remove the job ID too"). NO description index (Shiva: "no need to provide
+  description"). NO links in the stream description (Shiva: "no links in
+  description").
+- History: short codes + description index → + big APPLY AT + plain QR →
+  QR out → code out → description out → APPLY AT line only.
 - Future options, NOT for launch: ultrasonic audio link (inaudible tone in
   stream audio carrying the link — needs an app on the viewer's phone, YouTube
   audio compression may break it).
@@ -129,24 +129,30 @@ Three buckets:
   for private). Private tiles also show work mode (WFH / Hybrid / Office) +
   salary.
 
-## Screen layout — DECIDED (v2, 2 Dec — Shiva disliked v1 as "too verbose")
+## Screen layout — DECIDED (v3, 2 Dec — the actual broadcast page, nothing else)
+
+The page IS the 16:9 broadcast frame, full-screen. No preview toolbar (Prev /
+Pause / Next), no explainer text below the stage — Shiva: "just show me the
+page, the actual page you'll build". What he opens is what a viewer sees.
 
 Stripped down: the featured job takes almost the whole 16:9 screen, big type,
 nothing else competing with it. No sidebar, no Up Next list, no "Closing soon"
 ticker, no "Jobs this week" total box (v1 showed a made-up 23 — counts come
-only from the real feed, shown on the category chips).
+only from the real feed, shown on the category chips). No QR, no job code.
 
 - **Top:** category chips in a row, each with its job count (e.g. Government
   24, Banking 12); the on-air category's chip is highlighted.
 - **Main:** one big featured job card — post, organisation, vacancies,
   qualification, location, last date + days left, badges (incl. "Freshers
-  welcome"), short code, big APPLY AT line, plain QR in the corner.
+  welcome"), big APPLY AT line.
 - **Bottom edge:** a thin, subtle progress bar filling over the job's ~25s,
   showing when it will rotate away.
 - **Bottom right:** date + time, small and unobtrusive. **Bottom left:**
   "Job X of Y".
-- The v1 clipping bug (fixed-height card + overflow hidden cut the badge row
-  and the apply line) is fixed by the full-width card with room to breathe.
+- Clipping history: v1 clipped the badge row; v2 clipped the apply row (QR
+  only a white sliver on Shiva's phone screenshot) — v3's removals (QR, code
+  block, apply-alt line) freed ~16cqw, so the card content (~31cqw) fits the
+  frame (~44cqw) with room to spare.
 
 ## Rotation loop — DECIDED
 

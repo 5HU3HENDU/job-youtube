@@ -37,7 +37,7 @@
       /* ============ STAGE — the 16:9 broadcast frame ============ */
       .stage {
         container-type: inline-size;
-        width: min(100%, calc((100dvh - 120px) * 16 / 9), 1680px);
+        width: min(100%, calc((100dvh - 40px) * 16 / 9), 1680px);
         aspect-ratio: 16 / 9;
         background:
           radial-gradient(120% 90% at 85% -10%, rgba(255, 183, 3, 0.07), transparent 55%),
@@ -191,23 +191,6 @@
         font-weight: 600;
         align-self: center;
       }
-      .code-block {
-        margin-left: auto;
-        text-align: right;
-      }
-      .code-block .code {
-        font-size: 2.4cqw;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        line-height: 1;
-        font-variant-numeric: tabular-nums;
-      }
-      .code-block .code-hint {
-        font-size: 0.95cqw;
-        color: #667085;
-        font-weight: 600;
-        margin-top: 0.25cqw;
-      }
       .post-title {
         font-family: "Barlow Condensed", sans-serif;
         font-weight: 700;
@@ -270,16 +253,12 @@
       .badge.green { background: #ecfdf3; color: #027a48; border-color: #abefc6; }
       .badge.money { background: #fffaeb; color: #b54708; border-color: #fedf89; }
 
-      /* ---- Apply row: big APPLY AT + plain QR in the corner ---- */
+      /* ---- Apply row: the big APPLY AT line, the only way to apply ---- */
       .apply-row {
         margin-top: auto;
-        display: flex;
-        align-items: flex-end;
-        gap: 1.5cqw;
         border-top: 2px solid #eaecf0;
         padding-top: 1.3cqw;
       }
-      .apply-block { min-width: 0; }
       .apply-label {
         font-size: 1.05cqw;
         font-weight: 800;
@@ -294,31 +273,6 @@
         color: #101828;
         letter-spacing: 0.01em;
         white-space: nowrap;
-      }
-      .apply-alt {
-        font-size: 1.15cqw;
-        font-weight: 600;
-        color: #667085;
-        margin-top: 0.35cqw;
-      }
-      .apply-alt b { color: #101828; }
-      .qr-block {
-        margin-left: auto;
-        flex: none;
-        text-align: center;
-      }
-      .qr-block img {
-        display: block;
-        width: 8.6cqw;
-        height: 8.6cqw;
-      }
-      .qr-cap {
-        font-size: 0.95cqw;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #667085;
-        margin-top: 0.3cqw;
       }
 
       /* ---- Bottom strip: position left, date + time bottom-right, loader under ---- */
@@ -358,39 +312,6 @@
         opacity: 0.75;
       }
 
-      /* ============ Preview toolbar (page chrome, not on the stream) ============ */
-      .toolbar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: center;
-        max-width: 1680px;
-      }
-      .tbtn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #131c2e;
-        color: #eef2f7;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 10px;
-        padding: 8px 16px;
-        font-size: 15px;
-        font-weight: 600;
-        cursor: pointer;
-        min-height: 40px;
-      }
-      .tbtn:hover { background: #1b2942; }
-      .tbtn svg { width: 16px; height: 16px; flex: none; }
-      .toolbar .note {
-        font-size: 13.5px;
-        color: #8fa2bb;
-        width: 100%;
-        text-align: center;
-        margin: 2px 0 0;
-      }
-
       @media (prefers-reduced-motion: reduce) {
         .live-dot, .new-badge { animation: none; }
         .featured.swap { animation: none; }
@@ -420,27 +341,6 @@
         <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
       </div>
 
-      <!-- ======= PREVIEW CONTROLS ======= -->
-      <div class="toolbar">
-        <button class="tbtn" id="prevBtn" aria-label="Previous job">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
-          Prev
-        </button>
-        <button class="tbtn" id="playBtn" aria-label="Pause rotation">
-          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-          <span id="playLabel">Pause</span>
-        </button>
-        <button class="tbtn" id="nextBtn" aria-label="Next job">
-          Next
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
-        </button>
-        <p class="note">
-          Preview with sample listings — the live job feed plugs into this same screen at launch.
-          Each job shows for ~25 seconds; the thin bar along the bottom fills up as its time runs out.
-          Categories loop Government → Banking → Railway → Teaching → IT &amp; Software — tap a chip to jump.
-          The QR on each card opens that job's official apply page.
-        </p>
-      </div>
     </div>
 
     <script>
@@ -457,37 +357,37 @@
       /* posted / last are ISO dates; last date is the hard cut-off, window is 7 days */
       var JOBS = [
         /* ---- Government ---- */
-        { code: "JOB 1001", cat: "govt", post: "SSC CGL 2026 — Combined Graduate Level", org: "Staff Selection Commission", vacancies: "14,582 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "ssc.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 1002", cat: "govt", post: "SSC GD Constable 2027", org: "Staff Selection Commission · CAPF / SSF / Rifleman", vacancies: "25,487 posts", qual: "10th pass", loc: "All India", posted: "2026-11-30", last: "2026-12-31", site: "ssc.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 1003", cat: "govt", post: "UPPSC PCS 2026 — Provincial Civil Services", org: "Uttar Pradesh Public Service Commission", vacancies: "210 posts", qual: "Graduate", loc: "Uttar Pradesh", posted: "2026-11-29", last: "2027-01-02", site: "uppsc.up.nic.in", exp: "Freshers welcome" },
-        { code: "JOB 1004", cat: "govt", post: "UPSC Civil Services (Prelims) 2027", org: "Union Public Service Commission · IAS / IPS / IFS", vacancies: "1,056 posts", qual: "Graduate", loc: "All India", posted: "2026-11-28", last: "2026-12-22", site: "upsc.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 1005", cat: "govt", post: "India Post GDS — Gramin Dak Sevak", org: "Department of Posts", vacancies: "21,413 posts", qual: "10th pass", loc: "All India", posted: "2026-11-26", last: "2026-12-03", site: "indiapostgdsonline.gov.in", exp: "Freshers welcome" },
+        { cat: "govt", post: "SSC CGL 2026 — Combined Graduate Level", org: "Staff Selection Commission", vacancies: "14,582 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "ssc.gov.in", exp: "Freshers welcome" },
+        { cat: "govt", post: "SSC GD Constable 2027", org: "Staff Selection Commission · CAPF / SSF / Rifleman", vacancies: "25,487 posts", qual: "10th pass", loc: "All India", posted: "2026-11-30", last: "2026-12-31", site: "ssc.gov.in", exp: "Freshers welcome" },
+        { cat: "govt", post: "UPPSC PCS 2026 — Provincial Civil Services", org: "Uttar Pradesh Public Service Commission", vacancies: "210 posts", qual: "Graduate", loc: "Uttar Pradesh", posted: "2026-11-29", last: "2027-01-02", site: "uppsc.up.nic.in", exp: "Freshers welcome" },
+        { cat: "govt", post: "UPSC Civil Services (Prelims) 2027", org: "Union Public Service Commission · IAS / IPS / IFS", vacancies: "1,056 posts", qual: "Graduate", loc: "All India", posted: "2026-11-28", last: "2026-12-22", site: "upsc.gov.in", exp: "Freshers welcome" },
+        { cat: "govt", post: "India Post GDS — Gramin Dak Sevak", org: "Department of Posts", vacancies: "21,413 posts", qual: "10th pass", loc: "All India", posted: "2026-11-26", last: "2026-12-03", site: "indiapostgdsonline.gov.in", exp: "Freshers welcome" },
 
         /* ---- Banking ---- */
-        { code: "JOB 2001", cat: "banking", post: "IBPS PO XV — Probationary Officers", org: "Institute of Banking Personnel Selection", vacancies: "5,208 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-21", site: "ibps.in", exp: "Freshers welcome" },
-        { code: "JOB 2002", cat: "banking", post: "SBI Clerk — Junior Associates", org: "State Bank of India", vacancies: "13,735 posts", qual: "Graduate", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "sbi.co.in", exp: "Freshers welcome" },
-        { code: "JOB 2003", cat: "banking", post: "RBI Assistant 2026", org: "Reserve Bank of India", vacancies: "450 posts", qual: "Graduate · 50% marks", loc: "All India", posted: "2026-11-27", last: "2026-12-18", site: "rbi.org.in", exp: "Freshers welcome" },
-        { code: "JOB 2004", cat: "banking", post: "IBPS RRB Clerk — Office Assistant", org: "Institute of Banking Personnel Selection · Regional Rural Banks", vacancies: "8,023 posts", qual: "Graduate", loc: "All India", posted: "2026-11-26", last: "2026-12-08", site: "ibps.in", exp: "Freshers welcome" },
+        { cat: "banking", post: "IBPS PO XV — Probationary Officers", org: "Institute of Banking Personnel Selection", vacancies: "5,208 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-21", site: "ibps.in", exp: "Freshers welcome" },
+        { cat: "banking", post: "SBI Clerk — Junior Associates", org: "State Bank of India", vacancies: "13,735 posts", qual: "Graduate", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "sbi.co.in", exp: "Freshers welcome" },
+        { cat: "banking", post: "RBI Assistant 2026", org: "Reserve Bank of India", vacancies: "450 posts", qual: "Graduate · 50% marks", loc: "All India", posted: "2026-11-27", last: "2026-12-18", site: "rbi.org.in", exp: "Freshers welcome" },
+        { cat: "banking", post: "IBPS RRB Clerk — Office Assistant", org: "Institute of Banking Personnel Selection · Regional Rural Banks", vacancies: "8,023 posts", qual: "Graduate", loc: "All India", posted: "2026-11-26", last: "2026-12-08", site: "ibps.in", exp: "Freshers welcome" },
 
         /* ---- Railway ---- */
-        { code: "JOB 3001", cat: "railway", post: "RRB NTPC (Graduate) 2026", org: "Railway Recruitment Board · Goods Guard / Sr. Clerk / CA", vacancies: "11,558 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 3002", cat: "railway", post: "RRB Group D — Level 1 Posts", org: "Railway Recruitment Board · Track Maintainer / Assistant Pointsman", vacancies: "32,438 posts", qual: "10th pass / ITI", loc: "All India", posted: "2026-11-30", last: "2027-01-22", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 3003", cat: "railway", post: "RRB ALP — Assistant Loco Pilot", org: "Railway Recruitment Board", vacancies: "18,799 posts", qual: "ITI / Diploma", loc: "All India", posted: "2026-11-28", last: "2026-12-19", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 3004", cat: "railway", post: "RRB Technician Grade I & III", org: "Railway Recruitment Board", vacancies: "9,144 posts", qual: "ITI", loc: "All India", posted: "2026-11-26", last: "2026-12-09", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB NTPC (Graduate) 2026", org: "Railway Recruitment Board · Goods Guard / Sr. Clerk / CA", vacancies: "11,558 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB Group D — Level 1 Posts", org: "Railway Recruitment Board · Track Maintainer / Assistant Pointsman", vacancies: "32,438 posts", qual: "10th pass / ITI", loc: "All India", posted: "2026-11-30", last: "2027-01-22", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB ALP — Assistant Loco Pilot", org: "Railway Recruitment Board", vacancies: "18,799 posts", qual: "ITI / Diploma", loc: "All India", posted: "2026-11-28", last: "2026-12-19", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB Technician Grade I & III", org: "Railway Recruitment Board", vacancies: "9,144 posts", qual: "ITI", loc: "All India", posted: "2026-11-26", last: "2026-12-09", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
 
         /* ---- Teaching ---- */
-        { code: "JOB 4001", cat: "teaching", post: "CTET February 2027 — Paper I & II", org: "CBSE · Central Teacher Eligibility Test", vacancies: "Eligibility test", qual: "12th / Graduate + B.Ed", loc: "All India", posted: "2026-12-01", last: "2026-12-17", site: "ctet.nic.in", exp: "Freshers welcome" },
-        { code: "JOB 4002", cat: "teaching", post: "KVS Teaching Recruitment 2026", org: "Kendriya Vidyalaya Sangathan · PRT / TGT / PGT", vacancies: "13,404 posts", qual: "Graduate + B.Ed", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "kvsangathan.nic.in", exp: "Freshers welcome" },
-        { code: "JOB 4003", cat: "teaching", post: "UPTET 2026 — Primary & Upper Primary", org: "UP Exam Regulatory Authority", vacancies: "Eligibility test", qual: "Graduate + B.Ed / D.El.Ed", loc: "Uttar Pradesh", posted: "2026-11-29", last: "2026-12-24", site: "updeled.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 4004", cat: "teaching", post: "DSSSB PRT / TGT Teacher", org: "Delhi Subordinate Services Selection Board", vacancies: "4,218 posts", qual: "Graduate + B.Ed + CTET", loc: "Delhi", posted: "2026-11-27", last: "2026-12-14", site: "dsssb.delhi.gov.in", exp: "Freshers welcome" },
-        { code: "JOB 4005", cat: "teaching", post: "EMRS Teaching Staff 2026", org: "Eklavya Model Residential Schools · NESTS", vacancies: "7,267 posts", qual: "Graduate + B.Ed", loc: "All India", posted: "2026-11-26", last: "2026-12-23", site: "emrs.tribal.gov.in", exp: "Freshers welcome" },
+        { cat: "teaching", post: "CTET February 2027 — Paper I & II", org: "CBSE · Central Teacher Eligibility Test", vacancies: "Eligibility test", qual: "12th / Graduate + B.Ed", loc: "All India", posted: "2026-12-01", last: "2026-12-17", site: "ctet.nic.in", exp: "Freshers welcome" },
+        { cat: "teaching", post: "KVS Teaching Recruitment 2026", org: "Kendriya Vidyalaya Sangathan · PRT / TGT / PGT", vacancies: "13,404 posts", qual: "Graduate + B.Ed", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "kvsangathan.nic.in", exp: "Freshers welcome" },
+        { cat: "teaching", post: "UPTET 2026 — Primary & Upper Primary", org: "UP Exam Regulatory Authority", vacancies: "Eligibility test", qual: "Graduate + B.Ed / D.El.Ed", loc: "Uttar Pradesh", posted: "2026-11-29", last: "2026-12-24", site: "updeled.gov.in", exp: "Freshers welcome" },
+        { cat: "teaching", post: "DSSSB PRT / TGT Teacher", org: "Delhi Subordinate Services Selection Board", vacancies: "4,218 posts", qual: "Graduate + B.Ed + CTET", loc: "Delhi", posted: "2026-11-27", last: "2026-12-14", site: "dsssb.delhi.gov.in", exp: "Freshers welcome" },
+        { cat: "teaching", post: "EMRS Teaching Staff 2026", org: "Eklavya Model Residential Schools · NESTS", vacancies: "7,267 posts", qual: "Graduate + B.Ed", loc: "All India", posted: "2026-11-26", last: "2026-12-23", site: "emrs.tribal.gov.in", exp: "Freshers welcome" },
 
         /* ---- IT & Software (Private) ---- */
-        { code: "JOB 5001", cat: "it", post: "Data Analyst — Fresher", org: "Tata Consultancy Services", vacancies: "Multiple openings", qual: "Graduate · SQL, Excel", loc: "Hyderabad", posted: "2026-12-02", last: "2026-12-31", site: "tcs.com/careers", exp: "Freshers welcome", salary: "₹4–6.5 LPA", mode: "Hybrid" },
-        { code: "JOB 5002", cat: "it", post: "Software Developer — Java / Spring", org: "Infosys", vacancies: "Multiple openings", qual: "B.E. / B.Tech", loc: "Pune", posted: "2026-12-01", last: "2026-12-28", site: "infosys.com/careers", exp: "1–3 yrs experience", salary: "₹6–9 LPA", mode: "Office" },
-        { code: "JOB 5003", cat: "it", post: "Frontend Developer — React", org: "Zerodha", vacancies: "2 openings", qual: "B.Tech / Portfolio", loc: "Bengaluru", posted: "2026-11-30", last: "2026-12-20", site: "zerodha.com/careers", exp: "2+ yrs experience", salary: "₹12–18 LPA", mode: "Work from home" },
-        { code: "JOB 5004", cat: "it", post: "Data Scientist — ML Models", org: "Flipkart", vacancies: "5 openings", qual: "B.Tech / M.Tech · Python, ML", loc: "Bengaluru", posted: "2026-11-28", last: "2026-12-18", site: "flipkartcareers.com", exp: "3+ yrs experience", salary: "₹18–28 LPA", mode: "Hybrid" },
-        { code: "JOB 5005", cat: "it", post: "IT Support Engineer — L1", org: "Wipro", vacancies: "Multiple openings", qual: "Any graduate", loc: "Chennai", posted: "2026-11-27", last: "2026-12-15", site: "careers.wipro.com", exp: "Freshers welcome", salary: "₹3.5–5 LPA", mode: "Office" }
+        { cat: "it", post: "Data Analyst — Fresher", org: "Tata Consultancy Services", vacancies: "Multiple openings", qual: "Graduate · SQL, Excel", loc: "Hyderabad", posted: "2026-12-02", last: "2026-12-31", site: "tcs.com/careers", exp: "Freshers welcome", salary: "₹4–6.5 LPA", mode: "Hybrid" },
+        { cat: "it", post: "Software Developer — Java / Spring", org: "Infosys", vacancies: "Multiple openings", qual: "B.E. / B.Tech", loc: "Pune", posted: "2026-12-01", last: "2026-12-28", site: "infosys.com/careers", exp: "1–3 yrs experience", salary: "₹6–9 LPA", mode: "Office" },
+        { cat: "it", post: "Frontend Developer — React", org: "Zerodha", vacancies: "2 openings", qual: "B.Tech / Portfolio", loc: "Bengaluru", posted: "2026-11-30", last: "2026-12-20", site: "zerodha.com/careers", exp: "2+ yrs experience", salary: "₹12–18 LPA", mode: "Work from home" },
+        { cat: "it", post: "Data Scientist — ML Models", org: "Flipkart", vacancies: "5 openings", qual: "B.Tech / M.Tech · Python, ML", loc: "Bengaluru", posted: "2026-11-28", last: "2026-12-18", site: "flipkartcareers.com", exp: "3+ yrs experience", salary: "₹18–28 LPA", mode: "Hybrid" },
+        { cat: "it", post: "IT Support Engineer — L1", org: "Wipro", vacancies: "Multiple openings", qual: "Any graduate", loc: "Chennai", posted: "2026-11-27", last: "2026-12-15", site: "careers.wipro.com", exp: "Freshers welcome", salary: "₹3.5–5 LPA", mode: "Office" }
       ];
 
       /* ================= HELPERS ================= */
@@ -497,28 +397,6 @@
       function todayStart() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
       function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
       function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-      /* QR images embedded as data URIs so the single exported HTML file is self-contained */
-      var QR_DATA = {
-        "careers-wipro-com": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABuUlEQVR4nO2bO24DMQxEh4F76Qa+/+3EEzAF9aG2copVmOwIxhpLvWIAE/xItBg+Xvr1OQsQJkz4P8MyVwUAqEAFgNTLViLNhA/BxXy5Sd6GYu4e+1YmzYRPwTNozKe87bKVTTPhm+HX1aACFRtp5ZQMwn8G7mnlt2UQ/lW4x43lB6V1i4pdtrJoJnwQ1t6LuElqrzekXrYyaSZ8O/zCFhmAPVzseSWJZsJnYJiF0qKYNfjHu9dlN7OWRDPhM/CoN7TCa4xiAsCfgGk1zGCSRDPhMzDMzKOER49+1DVCR2eah5QkmgmfgbtvTH+wuFo4F6VvPA7G/OlX3Ghhe9jpG8+DMR1jxYcRSQDM0pS16PPgcGau1b9lPA2Q+VpaGs2ET8NSV0KZjW0sUxNqJnwgp6zGJPYmvmbGYU55Frw3JntROo+/RtuSRDPhMzDW4SdWx7piCPuUh8NhuKuP8ZRReDRAZeSXTJoJn4LDcFe4e1URERSTt7tKLs2ET8MqCCfnfXBUOUtMGB4l1iDxdrGSVTPhW+Dr3JfF29hgvFkG4axwGO7qc+YisxztrwdkEM4FC//zSJgw4R/C37eESAD1fu3NAAAAAElFTkSuQmCC",
-        "ctet-nic-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABxElEQVR4nO2bMW4EIQxFn6PpmRvs/W8HJ3AK7IXZpEiKsCjz0Qix+BW/QBh/WHN+3NrHz1kQLFjwf4bt2U5oBtHbeQ3tpFnwIrh4b31Ms957vYa20ix4FZw7A3ZiDwfs4TGTod00C14NN4sPvL5PhuD3w8fXKQeD7+qXTTQLXgPH2vi6Egwo9RraRLPghXCLWgSguJ1QnOKvoa00C/5z+OBl02jm/bCR3xIZgjeFh49x4jXqlLA4hrnx5zIEbwYzbI1p7DXGfZD9JpoFr4FHTnGwUr2d/adlbxnaRrPgNXBsC+F/1thAyB1j+KJF+8Z94acjClDcHj7fqiyTIXgb+KBnjWbjAyKPODHZE80mmgWvgTNx1DyOViLF1OGZ58wmmgWvgcMXtb4w2mnF8/DpPZFQKjHeRLPgNXB65i1N0QzMrpeVqpxyPxi/tuGWE8XLYJRT7gWn39VbVqxx/CjTUtF543bwAXHfyux0TYYYqlPuDU+XJvR7WDPrl7Dd69B7UcGXSpZ8PtrkfQkGoFk84ZjsjjfIEPxm+PXd1/PxxvOubYpuolnwGviA/E8KkIsB6OdPu0xuolnwGtj0n0fBggX/Ev4EllwBaVHfaBAAAAAASUVORK5CYII=",
-        "dsssb-delhi-gov-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABzklEQVR4nO2bPZbDIAyEZ/alFzfI/W8HJ5gt+DE4xaYx1ltLTcD6iin0QBIKha+t/HzPAgEHHPB/hSFNJ4cJJuX+0RaXshPNAW+ETdUAKINvobAGyezypTngy+FX/SEAy3WtQplQqLPLieaA74FJAkAh32K6TUbAHmETE2BC4Z0yAr4fbnfKkXQWot8jPLm8aA54I1xYDWilylGhzC5XmgO+HH5hORkAQKWlHDq7nGgOeB9cc04mkKzVK9BSjnFoMF0uI2CfcA0ASUcWWsjUm2CFyjtkBOwJxmh5tYWkvHiPDlj0RR8ImwAwQbndLzUkJJGc6llPmgPeBfPdwqNtE+bLBZFvPBFuOca4UMZ68WbEnfI8GOoGjLwCI+Voi8g3nghjCYzcSxWbDhAbOaoTzQHvgT/KEzvi5LA4N54IT33RWq0A9QtNtAyA/e3ejeaA98EclnpV0h5QsD7TO9Ic8CZ4nftqWUdh3bbOebpeRsC+4J58Yn2BXSvZyDceCb9O+xoQ6gOB9QsLYdmN5oBvgvu4V+uW18HR1vHwqjngS+CPuS8TLdOEklSoMQZ2rYyAHcIvAPNoKC0v8dALW8ad8jiY+pvpFv95DDjggAHgF48MIr5FPaTvAAAAAElFTkSuQmCC",
-        "emrs-tribal-gov-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABxklEQVR4nO2bS5LDIAxEW1PZyzfI/Y+VG8AJehaIj+NZZBZmqKFZpDC8RVdFhVtCNuLjkb8+ZwHBggX/Z9jaOAAgfs0uWwtpFjwJdpYBwA4wwcyY8La1lmbBs+B2aPBlyAaPOBm3VtMs+Gb48cNaCQzgYlMX0Sx4DvweG+a0P5AheEE4YqMdEcxGoISHecLp9FhEs+CJcI5cBIA9aQfgLG+WcWstzYJvhx84+4qYZysHyNlyLKJZ8BwYJOOUcMLJBJJjAjssLqJZ8Bw4YqNUMFpItJVe33DFxm4wWlT0STo9hvFQbGwHd79hnlhz2GI9iQgM5oP3yhC8KlwKobmWRlPdLCvZEDXSlTQLngM7kY2pFsxreNizpimu+5QN4e5Fw1rUykbkL9WQyG/sB58z1jSYT8Sicthd4XpupGo7U7xQ6r18zBUb+8H1f6+j17ve6h56p2wJj81dfMXvkJ5MkiF4MfgBAJ7KQ9zOl6tY56WFYxHNgufAPR8Zr1QgvyH4AvNlpaxhZi1O1BO4JXzp+6oT5oPZ6CwdPuZpGc2C58CXvq9hr9sP3adsC499X1YzlGf0fbVvE9bSLPh22PTNo2DBgn8JfwP6kS68NEvsSgAAAABJRU5ErkJggg==",
-        "flipkartcareers-com": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQAAAADhQqjnAAACQ0lEQVR4nO2cUW7EIAxEZ6r8kxv0/sfqDeAE0w+IgbQ/2VW3bDTWKmIDTwLJsh3bCYWLUj6uEoARI0aM/C3CkB0oJAmAOwCg8Lxg7bMYWRRJqlLHSAKgDO6o42nB4mcxsipy2CgA3Xbpi3U8L1j9LEbeAEkiKYmfQjjNFTZm5C2R7Xyj7AKQMgAVNl/5Dxszchuk6VhoEpOampUdAAo1L1j4LEbWRHBE8gCOgP/nb1igvOxZjKyJbJhsFFSoQsS13vyHjRm5DQJJSFKG8i92TGpTCrEdM3JNNlTb1SIxAtBozQAOQRpTXvgsRtZENgBMYn2KBKpStWvZY8zj/sJnMbImsgFAIVIOdUKoWRKPdTG18FmMrIkc8ZikDAAtNlMrJ8VTZwRsjseMXJXQrlaRPIqVQNO3mHLMb+RxHQsjNjxmRh08FA+wHTPynB3L6AP1bMa0wHbMyHUZfWXkxOL+lByzjhl5wldGGBbR/jQbU/aVRh5ConuHn0JhS/gDYxhWp168MSO3QHq9sulTEms+P+WaN2ttGK/emJHbIDXPn1uKNeWY0FEQZyRmk3utjTyRuxjTFHPY3/5GY7/jMSMX5dQ/1rOvh5r1Hgw/Vxp51FeGi2R3iK0mXsdCrWnKfRdGriMY/WBk+MM/disXaX/bMSMX5aRjLVE2JGDHDIbjMSPXkfN7SfWlJKbM3p3IobHnZRszchtk6O2ZnePkJTMc8xt5Cintaxaor4fXslF9uTIcZeGEvGZjRu6A0N+GMmLEyJsj3/g98lL4C9DhAAAAAElFTkSuQmCC",
-        "ibps-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAAB4UlEQVR4nO2bS27EIBBEqyLv4Qa5/7HmBnCCyoKP8ShSZjNMKy5kWXzeoiS3oLtpU3i51a/XWcCwYcP/FYa07BxJKkDS2bksBdFseA98AEAqbUCASQRQidZZlsJoNrwVJskMAKgEoAI9qHJdCqbZ8G64nSNJSBom8QkZhj8PH0/j08OoeaMMwwHhbhurSahSy+TijwbRbHgP/BynPD/LkuOUm8EHLjtD90Vn55oZC6LZ8D54+pzMQFK3CkkPMgOVJDfIMBwMhtTPDhW0oLUPNTJgA/OZcjO4ffRhIcNI5hKmzdjfuC08U16lT6iAGZL6QbNHhuFAMDRbAVLvYj1r2oz3jdvBI4ZdXI7TVDCGxf7GXeFhGPwW83KBkvoQPZaJpNnw2+ElZ96i11TY0hrtHhZQzf1yNopmw3vg0zY4rWK2Soxbe71XhuGAcM+LzofjjVRa8cZiMEE0G94Hc7YMSaicvuglZRpJs+FN8BK6opLfIjkzHm1S5f0yDMeCu7+xlv8JaB7pvHcb129BNBv+GMw8k+T93bOjgTUbfgP8XPeFJFYilemXouaxpQTRbHgP/EvdVxsylX6ynBU+QTQb3gMfwFLPA7BZQs1nbc8oEQyj2fAemPqbGc3/PBo2bBgAfgAD6AmU/eNFJQAAAABJRU5ErkJggg==",
-        "indiapostgdsonline-gov-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQAAAADhQqjnAAACRUlEQVR4nO2cTW4sIQyEy0+9hxvk/sfKDeAElYX5cU9mgyaJ/JKyohZN+DRjqWTAmDHi0Pq/UwIQIkSIkO9FbFkFAPTxBsB77gNS+yIkKVLohikqkmwA4M84ILsvQrIiMYgBsAp7o9Xdvwek90VIMuR62ksA3diNvX7Fpwj5y8ijxtirFWJKy77mU4T8ZWRobGcwCtGNAEqzQivNHgbk9UVITuQCxhrMzYa0eItgPb6l9UVITuTCLUYBmCsxgAC7fRqQ1hcheZG5YZyJiwZ7o5l5+OK7WR1Jsx/+YkJ+BYKZ9QIAtpEQI4nC1WYDCmc7rS9CciIXAPbKXlGahY0k59NC+we/mJBfg4ww5dFsxCv/w4xdbY9RHBNyjsy5copq6c2VtuXnZ0lFGhNyahcAhCRYTFL4q/dYaTMxm9YXITmRxzA1Atr8V5xJx8m44piQQ1srsVVrAezd5S63mOs0aUzIqY1V1l5uRTntqp7dlsaEHNrOj5UHLWH1x6c0JuTUdtYC96gV0hqem9W+Usgrc+WKXbe5kp/W/5orhZzb0FhIwIZ0620m9ac0JuTUeLcVvtbkuHsUx4S8uOYH9l6yAeuIPBwtSWNCzpGR5/cXw5wTV9G1t32M18fm9UVIauR2L6mb1S22UTnW13XL7L4ISYY8uZfkZfzold1QiF4JoNdZgJ3WFyE5kWd330L1Prtx1fZrrhTygsbivSSbZfzxfBzwm0otsS9CEiPxBy7MVrpsFvAjJjSy+yIkHWL6bSghQoT858gHCfvNi7mDsuMAAAAASUVORK5CYII=",
-        "infosys-com-careers": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQAAAADhQqjnAAACYklEQVR4nO2bUarjMAxFr4b8yzt4+1/W24G9As2HZNnNFIZkmKBXrig0TXKoBUKSr20xXLTx6yoBECFChMj/RSStzdtDRARD/NfrC6V9IVIUUXMDEGGmZh3+U9rLC9V9IVIOOfxLAGjfr0VN1ASw8wtlfSFSEzne3jUAQ2yIATJj7x/+hQiRZdYBtejE1ESkyMCI/Fgk8thSMEabAdZFu3mV3F+o6wuRwsiIWSMA+TKoQSOmYgqwvVDdFyLlEDlpsFka4/5oZ5GWGiyR60jKYi5T+Cf0MTUMkTYVs2cHRuQjELjq5a2+dViHWYRZPoqJAGBm1sv6QqQmcgCAdqjJEAACuCbmJXLv+WfRLOsLkZoIQsDXmc3mTWCp/f4otH7mMSIXzQPstRrO0rmH37xmjBG5arkQOdPUlsQy3oCMQ8YYkau2ElR2+LZKZAhlGWCslURuISJiHdIiZYVGoVuTNkS+cldGaV+I1EPwtiBmdG2tPvMYkXvIgX1FcoqurlSIWj4NcUN7YV+I1ETW3h4BoCYeWqP5bjEBbDQAsc/nuYER+Rhkqvpbt586xos+lsZaSeSazb09o/muV09lmAp/LpGL9rkVtqwvRGoiW4JaKit2lWzJGsxjRG7XyjTNgjif9jXN5LySyH0kl43chmBqGr7tJ4SLb559I3IfWYcrXb4AfNtYCLDzrKX1pwdG5Ocj788lRfO/+nxgtNn/l/WFSE3kjxiL2WWHq7La87T4swMj8mnIuc+fq5Z+nStN7MeIXEcOAHumWlfavVbui0r23MCIfAxyPpf0d+O5JCJEiNRCfgNcwKY5gHClwAAAAABJRU5ErkJggg==",
-        "kvsangathan-nic-in": "data:image/png;base64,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YHD2jmRWT338nayqPlZM0YCkAAACJAUAECApAIAASQEABA4nBY0SFAZ554urxmk8F+DekpS8CaoRYg+DA9BY8L5p06bcpoCAgN83nLri8CPJzZs3O1hnhlupoT6Kiop65plnyE27du3KysrybI+JiXnyySfJkBdeeCExMdGzvXPnztwAxo8ff+bMGc/27t27cyFpaWlXrlzhtpry9NNP19bWerZnZ2dv2rSJDBk/fjw5t6V///5cL4sWLSJfhd61axcXMmvWLLJqQ3x8/JAhQ7goO7jrXlFRkUbpK2elpqaqHuZTTz2l2svq1avJXWnMAho4cCA3MPLP27Ksvn37qh6jWV26dFE9TA1nz54le//++++5kKtXr6oei8H5CJMmTfrdp/Z3wT2FuwQ5ne4O7vJBoy6IWfZcvnGXD5JrAY3yJwavBZy9prYcv6cAAN4GSQEABEgKACBAUgAAgU1Jwd0A3pZx9hglvXObHP9QHB+AQXfTsdj0pNDPz89ri6aQNEbr4+Oj+uRV8pak6q4k/97X15fc6vhzYm5gZhk8yRIGj0XjXUyzXDZkOLfbrbROhjfw9/dXfTJ0/fp11WURAgICyOeFtbW1ZWVlSrvy9fXlasmUl5eT651JQuxRWloqeZJqSnBwMFkxpbq6mltFIiQkRPUv89q1a6bekm7atKmzT4vtSAoAUI/gRiMACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAAGSAgAIkBQAQICkAAACJAUAECApAIAASQEABEgKACBAUgAAAZICAAiQFABAgKQAAAIkBQAQICkAgABJAQAESAoAIEBSAAABkgIACJAUAECApAAAAiQFABAgKQCAAEkBAARICgAgQFIAAMH/AI4Vkgs4weNyAAAAAElFTkSuQmCC",
-        "rbi-org-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABwklEQVR4nO2aO24DMQxEh8H21P1vlxtIJ5gU+q7sBG5WEKJhYXilV7AYUPwZ8bGlr89ZQLBgwf8VBjlEDiecjPXQb1eMm/gseA18AYDH/GEAk2VJELD71TY+C14Km5kFADk+wAKQbL7azGfBD8PX9G0AUyAAp61zQ/CG8KwNlOcDL8J41A3BG8JFG7dK1qN5bCfD1SY+C14IJ8sG9NrEQsk6+tVWPgt+HLap95VFUFKOydT7OgsGSTjzbz8BGMF4Z9TfOAvuSsj/SY6S6DqhtHEa3ONGDQ4ASpdjbJBKG+fB7b0YHhEfdOI1dEgbx8EXanvccrPLI5IxhY6kAMA8buOz4DVwn7XdRmxj0KjTN8WNw2C0TKN9voGUbxwOO0nmsVqJITV61Lnbfj4LXvWm9ILlZa9DceM8uPY0qvVkA0O+QWnjUNiaBSDZWLrWzY0VbgjeEb4/JXnK1hKPMm4Lz7sheEu4LXeV0PFtQFEF0Iaze/ks+GF43u1hMgKWaxOPljtjqlNOhH/Z+8obxcngESnUkf0mPgteA7/M2thnK2MZqzrlPPgC+ko58i7xsEXMeqh5ynnwvPf1l2nvS7BgwQDwA79JT/jmD5mZAAAAAElFTkSuQmCC",
-        "rrbcdg-gov-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAAB40lEQVR4nO2bQW7FIAxEZ6rszf1v1xvACdyFbUjyVambIKsxir5IeItZWNgM/lT8eYyvv7NAwQUX/F9hqJ52DlGIzu+3Je1JNBe8ERadkaDdHzawXZZyaS54F0ySDYDHg821X5ayaS74Yfi4vStAQEfTwY8yNYnmgvfA99jwIUr5PMEk0VzwVlhVZwbRDgzC8stpKZvmgh+GD8AjwYd0ilLUP52XsmgueA98ADgnD53P4G0pjeaC98F+XAXIlUp8RHJhe1xGwcng8LjCx7DSwiwOB2xe3tfr4AOAlRT2q1FpnOuMKD+SaC54D+ye+TRFzTZ3I9TmHbGlJNFc8B4YnlAiiXgqEU80yzOvnPI6OOwLWRGyLlZiS6l645XwKRK6v152EjlHThLNBe+B3d9gXKPYr61RlOFy6LMyCk4IR//GLDAQe8UcsxytfeNd8MUXvRmklA47zIpSehrNBe+DOUcDRPWbs/vr4pFm0lzw8/ABANLthb5dKEazqsNDZLSqN14Lr+auQYw1txuW6ATLpbng3bDofKbF4U0daTUXvAVeO4bdvQ5i0FqL02ou+BnYewLXUWUQg5BORB0iPUrTJJoL3gPf+76sHF1fRDEY59kkmgveA382k/8+6j+PBRdcMAD8AGdMIpm0QQ0CAAAAAElFTkSuQmCC",
-        "sbi-co-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAAByUlEQVR4nO2aS47EIAxEX42yhxvM/Y81N4ATeBZ8QujWqDdNo4lRFEXmLWphVYyxjJdX/nqdBYcddvg/w+orQpYiksiat3bS7PAiOFhZ5RuwhCLz1laaHV4FN2dAkv0IMLMeqXmymWaH3wwfz8PBFNJDmbqJZoc/BAcDFIffykdkOPx5uPrGaBEKJiDHh61NNDu8Bj6AciSZVsuQcWsTzQ6vgQ+upgEtH7Js3tpEs8NrYMys1BgAwSxhwzrjZpY20ezwGrhmwtnHGPLkTJX63kSzw2vgwTfCpfdVtwqTiqVsotnhNXC1BaCYAwzvZib123PjXnDLhMTsHqHmTI94btwMPl3CUrOOwS5q0OuNO8ItGRJQzyP1I9HjXm/cEj5r0eIP/WxyOdh6vXFH+LxrE5RGaMmJaxe93LttotnhNbCmpqjASpIAIfUI+EzgHeFxuKuMbfRjiyIE87mvW8IHVH+g/VZs8AoDsqzeyW6i2eGl8DDcdXoFWZIIpm+fCbwh/GTuy9qjkBSSstpN/SaaHf4Y3AfOe+OrnWf31ezwG+B57suAHK3XHjkOu5todngNPM99XarQIfhmGQ5vCM/9jb+W9zccdthhgF/XliOiAOR0mgAAAABJRU5ErkJggg==",
-        "ssc-gov-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABzUlEQVR4nO2bO5LkMAxDwS3n1A36/rcTT4ANqI/tSWYDezQrOFC1rRcgQFEkxTbi20/8+T4LCBYs+H+FQZ4ihxMAK+CE87bFuohmwe/ABwB4zRfrKwEC5vW6tYhmwa/CZmYFQMYHIAxh963FNAt+GD5u7wyjE057VYbgXwDbh1aAsMw9fkqG4AXgFjeGDwgwLjHjZJFFNAt+EQ7LB4AV2IczaJy21tIs+HH4wCUygADCcr1tLaNZ8DswSLba5Pyx9l4HewxRf2M7GCRZ+1rbl3GmDM+Q8sZucHNFNkKnJdgbpEA6R3FjP/gAYM6RXTAKvFq2Q7tVet2yiGbB78CthrXeJE+fjDLWvKZD1DPfD+7nRc83SM7s1Odv5Rv7wT214NUGvBYpUJ2yITzjxogV5yKlFS+uXHRDeAaHGSuAy/BG35U3NoNbXzR9wExKozRbeMUsUh6VIXhR2MZTAKd9OGY2ciVp5XEZgheDv8x9hTGMUXi9T+GzMgSvC5/nvvqUV7uEbUB5Q4bgpeGwYY9ZvITu6DeEv84EljxT4EQUKhfdF77PfQGw4Qcn8nrlcRmCF4QPYBwZQLt3K+03wLxe0X3KjrDpP4+CBQv+R/gvwngZ/sK3fQIAAAAASUVORK5CYII=",
-        "tcs-com-careers": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAAB00lEQVR4nO2bO5KEMAxEu7cmNzfg/seaG1gn0AaSgGGS2WDAtW4HFEYv6MClr6Hj42U/n7OAYMGC/zPMbS3gApJhi/fNNJRmwRfBzWMBgBHNAXDB2TSUZsFXweUZ4B3+JEkYT6bRNAv+Mvw47dmczWELgLc0dRDNgu+BvWdY8V5h5Q4ZggeA02/sLsIWB9h6ZB0vplE0C74QtqxFAHD1cBdRsxxNY2kW/HX4gbe8IrfGN9MgmgVfB2dPw0gy0gzvaQ7XAVN/Y0L4AcCNaJ3hJWwBwNbDY7jRmyMdyCCaBV8Do/pa2JPPni2vtFb7y/sgmgVfA8PdvR+e8dIRZez+1NmYDt7PQ/iNOCFAnQqUP2k6G1PCNUOJCJJbI9eKMpqnzAhXzzxaXoDb4pWdAoiPVC46K8zVuTqMW2TJUWxN3NxdNex8cPa+Nv/A1tmc4ToAAttAdhjNgq+BKxethapc0LJ6jRflonPCr5e7ckWRkl9M85RZ4ePlrqpTYr4WJ0R1ypRw1a2oINKxh5KNyebYIJoF3wO/3Odpvt0dVZ0iON1FlK5Pbl+8XytD8P3w+d6XGw9Fa63WvyxD8IDwYQ6LPYgcZq+7SfnGZDD1z6NgwYL/CP8CZEgdTI5vt4IAAAAASUVORK5CYII=",
-        "updeled-gov-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAAB2klEQVR4nO2bO3YDIQxFr3Lcww68/2VlB2gFLwWfwYkLpxhMMqJjdItXcIT0xJh4efnH6ywEHHDA/xm2sTK44WYZy3wP7aQ54EVwUl2A3WV34QZYfgjtpTngVXDPDOCmT+uH4TG0meaAT4ZvT74lGTyrUTfRHPB7YBVwk9RzxXtkBLwB3PLGkSWSAJs+TglkE80BL4S99SKAZeyudkLyQ2gvzQGfDt94Xlogtx+hTTQHvAZG0tGoppYxVJCkAkkqDVPZRHPAa+CjT7FU5CY3ebZRcrgtkRHwhjCHldEzxreQCj2BbKI54IVwPRWT5VWvmKONTeGLXhRuuSKp9iNtW2+TXoEskBHwZvBRi9ays1WkjHukFaVRi14P7rWoZ7m1UzFa1zpxA4Glso3mgNfAc5/SHNF2EsbWsyXZuTIC3hBm2BrjWpkKDIARjTvlYnDzRcfopGYPee73CNNMdhPNAa+D58ddKn2kAsBoY+Pd1/XgG0AqdWO0olSAZ6Z5is6VEfC+8PG4K02Wl/fhbLwXvSL85N2XagKpvUkqgDyfLCPgvwD7ZI3WtsWtlx+7ag74FPjHuy+wVFpvMmzz02UEvCE8zWF5cDYO36Mb6eFvXAy2+Ocx4IAD/iX8Bcml9p+3RqG/AAAAAElFTkSuQmCC",
-        "uppsc-up-nic-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABu0lEQVR4nO2aQW4DIQxFv6vs4Qa5/7F6AzjB7wLjIWgqZVOCyrdGk2T8Fl+KZWyPjXjb6tf7LCBYsOD/DFtYBmq/m82unTQLXgQnNgNgT7Yn7h9ce2kWvArumQH8Nk8d3cK1m2bB62EWAEPq+JAMwZ+GH9NvAyzRqqEaUlklQ/CGsMdG5AjWzGqsmTXz1bWNZsFrYPQ6EwCQOF+Di2UTzYLXwHYz+6q5fc4uzb7Ogy1fV1jkkzbuWCBD8GYwSLbGhAUMKyD9WPH5hs6U42CPgTES0NrY/t2rDsXGcfADva4gQMCizKh2ubxn2USz4HVwVBSt3vBBaCILzGxwbaRZ8N/DGF6XIAqPl1Om1x46Uw6DHwAsFfQDxa1anCxM7M830Sx4DXz1KdGSeDka9546lDcOg3uv2ixdh4sHTGcUG+fBw0wjMkbpyWRqaRUb58HjclekEe9Z8joZgneEx+Wutg3oQ/Jpl2MnzYJXwbHcZU8i0RNI3xrV+5Qj4Xm3h+NWTyrtnawpb5wID31KX9jwCdjYw2r2dSJ8/fsxyriJEM03ToRv9r4iPDD1s4qNs+C7va/fTHtfggULBoAfTy9RB9peNmoAAAAASUVORK5CYII=",
-        "upsc-gov-in": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAFcAQAAAACsbTuBAAABu0lEQVR4nO2bQY6EMAwEu1dzz/z/d/MD8gLvwcFJQCvNhcjadIQQkDq0RMs4dqDh61F/vmcBwYIF/1cYZkPkKNYPvx2m7EiiWfBCuJgPAPYhAFSimB3TVC7NglfBJPkGABSzD8eI0aeSaRb8MPy63LMcBKzSr1fJEJwQvnoDlQawGCtvS5gkmgWvgZs3ug3K4bfxZHBIEs2CF8KVPvwR3/2YpzJpFvw4/MIUGYBKVOIMHfNnJYlmwWtgmJkvVMeahq9er4zqG3vB8d6n6yiItaLHATN5Yzf4fPu9wIVulaMdrQImb+wFe0A4DTBHjOaNMI+8sRc8x40h8RgNA6ifsiHcvRENlO6HOQORNzaD50wDY3Zxhg4o39gTbt64jBY9bFjVyhtbwmSrd7WWa6V36ls5tEZbNpFmwc/D17iBuRoWZ8WNPWHGeAPFvGzuezbOnRsrZAhOBmOMDJFjtLLGmHJoDbsrHJu7SKJYCxe1N2fXyBCcGY6la3xNzMwz1bSaBS+DPeuIuigqz0JHXs2CH4Dv+74MsWs0No4+LkNwQvj2f4o/PHrrLdJR5aKbwfcNw38P/fMoWLBgAPgFjIN7a/2wMqYAAAAASUVORK5CYII=",
-        "zerodha-com-careers": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQAAAADhQqjnAAACRElEQVR4nO2bYWrsMAyEZx7979yg9z/W3sA+gfpDsq2EUsgupWrfmGVJsv7YCIQsjWUabo7x7y4BCBEiRMj3IlzjgH9jkCQGfVKeUNwWIUWRZj4AmBkG+W7WYwaP04TqtgipiswYBZLWYQ+imd9eJtS3RUgx5O1ybwABNsM4AKD1H3oxIX8XGRHBvvdfhPxHSMSx5VWxNA6iGVsnwNbzhMK2CCmMjKgaAUQQu4SyPKG4LULKIfxkXRwHZuDiKYL5r2VtEVIX4YFVVGLM+nGQB6zD5bI0rbQtQuohmKoXAFiHmVkPQQwtrn1aPO9lbRFSEwkfc+8Cpkf1fXFyNvmYkPtjC/hta/vZ39bz0PrlY0JuDl8Et1O15HIWKyaWKyqOCXkWiU3JB+1BDO7NSu7ruUVe3RYhxZA3uEAxaACbuRuxGcaUNcZhsa/kv5a1RUhNZKf0q6hcDRh7fcxDa6WQmyO7D3KZ2beCkXMz+ZiQZ5Cpu5qZJ2bxWb09rsFqL0nIK/pYLiFnELtqZYpjQl7Rx5IX4aKPLf1f+ZiQl/eS1pO5bXRqwJhFQVlbhNRFTml/s3VUBEiZP8B30564kPvIOY6lEnKtj6sEUD4m5HlkSROA6/zRcT3i+FtI/dL5hTyr88NbrP14SDP6rWv7mK41aNGvWNYWIb8HaZYlsp2PHT/9YkL+BOJC62p/XU2wXmYq5xdyH5nK6t4qOrcppiMk0seEPJ+PJbGCS7tIIobNHgy2XtgWITWRz84lfT10LkmIECG1kA8RI9C7xYZyygAAAABJRU5ErkJggg=="
-      };
-      function qrSrc(site) { return QR_DATA[site.replace(/\//g, "-").replace(/\./g, "-")] || ""; }
 
       /* Playlist: categories in order, newest first inside each category */
       var PLAYLIST = [];
@@ -567,8 +445,6 @@
             '<span class="cat-band">' + esc(cat.group === cat.name ? cat.name : cat.group + " · " + cat.name) + "</span>" +
             (isNew(job) ? '<span class="new-badge">NEW</span>' : "") +
             '<span class="posted-line">Posted ' + fmtD(parseD(job.posted)) + "</span>" +
-            '<div class="code-block"><div class="code">' + esc(job.code) + '</div>' +
-            '<div class="code-hint">Note the code — link is in the description</div></div>' +
           "</div>" +
           '<h1 class="post-title">' + esc(job.post) + "</h1>" +
           '<div class="org-line">' + esc(job.org) + "</div>" +
@@ -580,15 +456,8 @@
           "</div>" +
           (badges ? '<div class="badges">' + badges + "</div>" : "") +
           '<div class="apply-row">' +
-            '<div class="apply-block">' +
-              '<div class="apply-label">Apply at</div>' +
-              '<div class="apply-site">' + esc(job.site) + "</div>" +
-              '<div class="apply-alt">Scan the QR, or find <b>' + esc(job.code) + '</b> in the stream description</div>' +
-            "</div>" +
-            '<div class="qr-block">' +
-              '<img src="' + qrSrc(job.site) + '" alt="QR code — scan to open the official apply page ' + esc(job.site) + '" />' +
-              '<div class="qr-cap">Scan to apply</div>' +
-            "</div>" +
+            '<div class="apply-label">Apply at</div>' +
+            '<div class="apply-site">' + esc(job.site) + "</div>" +
           "</div>";
 
         featuredEl.classList.remove("swap");
@@ -649,24 +518,6 @@
         }
         requestAnimationFrame(frame);
       }
-
-      var playBtn = document.getElementById("playBtn");
-      function setPlaying(p) {
-        playing = p;
-        document.getElementById("playLabel").textContent = p ? "Pause" : "Play";
-        document.getElementById("playIcon").innerHTML = p
-          ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'
-          : '<path d="M8 5v14l11-7z"/>';
-        playBtn.setAttribute("aria-label", p ? "Pause rotation" : "Resume rotation");
-      }
-      playBtn.addEventListener("click", function () { setPlaying(!playing); });
-      document.getElementById("nextBtn").addEventListener("click", function () { goTo(idx + 1); });
-      document.getElementById("prevBtn").addEventListener("click", function () { goTo(idx - 1); });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight") goTo(idx + 1);
-        else if (e.key === "ArrowLeft") goTo(idx - 1);
-        else if (e.key === " " && e.target === document.body) { e.preventDefault(); setPlaying(!playing); }
-      });
 
       renderFeatured();
       requestAnimationFrame(frame);
