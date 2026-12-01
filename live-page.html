@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Jobs Live Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: #05080f;
+        color: #eef2f7;
+        font-family: "Barlow", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button { min-height: 2.25rem; font-family: inherit; }
+
+      .page {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 16px 12px 20px;
+      }
+
+      /* ============ STAGE — the 16:9 broadcast frame ============ */
+      .stage {
+        container-type: inline-size;
+        width: min(100%, calc((100dvh - 120px) * 16 / 9), 1680px);
+        aspect-ratio: 16 / 9;
+        background:
+          radial-gradient(120% 90% at 85% -10%, rgba(255, 183, 3, 0.07), transparent 55%),
+          linear-gradient(160deg, #0c1526 0%, #081020 58%, #060b16 100%);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 1cqw;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: 1.5cqw 1.6cqw 0;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      /* ---- Top bar ---- */
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 1.4cqw;
+        padding-bottom: 1.1cqw;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .live-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55cqw;
+        background: #e8262f;
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.25cqw;
+        letter-spacing: 0.14em;
+        padding: 0.42cqw 0.9cqw;
+        border-radius: 0.45cqw;
+      }
+      .live-dot {
+        width: 0.72cqw; height: 0.72cqw; min-width: 6px; min-height: 6px;
+        border-radius: 50%;
+        background: #fff;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      .brand {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 2.5cqw;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .brand span { color: #ffb703; }
+      .brand-sub {
+        font-size: 1.05cqw;
+        color: #93a5bd;
+        font-weight: 500;
+        margin-top: 0.15cqw;
+        letter-spacing: 0.02em;
+      }
+      .topbar-right {
+        margin-left: auto;
+        text-align: right;
+      }
+      .clock {
+        font-size: 1.7cqw;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .date-line {
+        font-size: 1.05cqw;
+        color: #93a5bd;
+        font-weight: 500;
+      }
+      .jobs-today {
+        margin-left: 1.2cqw;
+        text-align: center;
+        background: rgba(255, 183, 3, 0.12);
+        border: 1px solid rgba(255, 183, 3, 0.35);
+        border-radius: 0.6cqw;
+        padding: 0.45cqw 1cqw;
+      }
+      .jobs-today b {
+        display: block;
+        font-size: 1.9cqw;
+        line-height: 1;
+        color: #ffb703;
+        font-variant-numeric: tabular-nums;
+      }
+      .jobs-today small {
+        font-size: 0.85cqw;
+        letter-spacing: 0.12em;
+        color: #c8d3e2;
+        font-weight: 600;
+      }
+
+      /* ---- Main split ---- */
+      .main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 30%;
+        gap: 1.5cqw;
+        padding: 1.4cqw 0;
+        min-height: 0;
+      }
+
+      /* ---- Featured job panel ---- */
+      .featured {
+        background: #ffffff;
+        color: #101828;
+        border-radius: 1cqw;
+        padding: 1.7cqw 1.9cqw 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+      .featured.swap { animation: swapIn 0.45s ease both; }
+      @keyframes swapIn {
+        from { opacity: 0; transform: translateY(1.2cqw); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .feat-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 1cqw;
+      }
+      .cat-band {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6cqw;
+        font-weight: 800;
+        font-size: 1.2cqw;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #fff;
+        padding: 0.45cqw 0.95cqw;
+        border-radius: 0.45cqw;
+        background: var(--cat, #333);
+      }
+      .new-badge {
+        background: #e8262f;
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.1cqw;
+        letter-spacing: 0.12em;
+        padding: 0.45cqw 0.8cqw;
+        border-radius: 0.45cqw;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      .posted-line {
+        font-size: 1.1cqw;
+        color: #667085;
+        font-weight: 600;
+        align-self: center;
+      }
+      .code-block {
+        margin-left: auto;
+        text-align: right;
+      }
+      .code-block .code {
+        font-size: 2.5cqw;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .code-block .code-hint {
+        font-size: 0.95cqw;
+        color: #667085;
+        font-weight: 600;
+        margin-top: 0.25cqw;
+      }
+      .post-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 4.1cqw;
+        line-height: 0.98;
+        text-transform: uppercase;
+        letter-spacing: 0.005em;
+        margin: 1.1cqw 0 0;
+      }
+      .org-line {
+        font-size: 1.65cqw;
+        font-weight: 600;
+        color: #344054;
+        margin-top: 0.45cqw;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.1cqw;
+        margin-top: 1.5cqw;
+        border-top: 2px solid #eaecf0;
+        padding-top: 1.3cqw;
+      }
+      .detail .d-label {
+        font-size: 0.95cqw;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #98a2b3;
+      }
+      .detail .d-value {
+        font-size: 1.85cqw;
+        font-weight: 700;
+        line-height: 1.15;
+        margin-top: 0.2cqw;
+      }
+      .detail.deadline .d-value { color: #d92d20; }
+      .detail .d-sub {
+        font-size: 1.05cqw;
+        font-weight: 600;
+        color: #d92d20;
+      }
+      .detail .d-sub.ok { color: #12805c; }
+      .feat-foot {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.7cqw;
+        padding: 1.2cqw 0 1.1cqw;
+        flex-wrap: wrap;
+      }
+      .badge {
+        font-size: 1.15cqw;
+        font-weight: 700;
+        padding: 0.42cqw 0.85cqw;
+        border-radius: 99px;
+        background: #eef4ff;
+        color: #175cd3;
+        border: 1px solid #d1e0ff;
+      }
+      .badge.green { background: #ecfdf3; color: #027a48; border-color: #abefc6; }
+      .badge.money { background: #fffaeb; color: #b54708; border-color: #fedf89; }
+      .apply-line {
+        margin-left: auto;
+        font-size: 1.3cqw;
+        font-weight: 600;
+        color: #344054;
+      }
+      .apply-line b { color: #101828; font-weight: 800; }
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.05cqw;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #667085;
+        padding-bottom: 0.5cqw;
+      }
+      .progress-track {
+        height: 0.5cqw;
+        min-height: 3px;
+        background: #eaecf0;
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 0 -1.9cqw;
+        border-radius: 0;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--cat, #ffb703);
+      }
+
+      /* ---- Sidebar ---- */
+      .side {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1cqw;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .side-panel {
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 0.9cqw;
+        padding: 0.95cqw 1.1cqw;
+        overflow: hidden;
+      }
+      .side-title {
+        font-size: 1cqw;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #8fa2bb;
+        margin-bottom: 0.7cqw;
+      }
+      .group-label {
+        font-size: 0.92cqw;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #5f728c;
+        margin: 0.7cqw 0 0.35cqw;
+      }
+      .group-label:first-of-type { margin-top: 0; }
+      .cat-row {
+        display: flex;
+        align-items: center;
+        gap: 0.7cqw;
+        width: 100%;
+        background: transparent;
+        border: 0;
+        border-left: 0.35cqw solid transparent;
+        color: #dbe4f0;
+        font-size: 1.32cqw;
+        font-weight: 600;
+        padding: 0.42cqw 0.6cqw;
+        border-radius: 0.4cqw;
+        cursor: pointer;
+        text-align: left;
+        min-height: 0;
+      }
+      .cat-row:hover { background: rgba(255, 255, 255, 0.06); }
+      .cat-row.active {
+        background: rgba(255, 255, 255, 0.09);
+        border-left-color: var(--cat);
+        color: #fff;
+      }
+      .cat-row .dot {
+        width: 0.65cqw; height: 0.65cqw; min-width: 5px; min-height: 5px;
+        border-radius: 50%;
+        background: var(--cat);
+        flex: none;
+      }
+      .cat-row .count {
+        margin-left: auto;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: #ffb703;
+        font-size: 1.35cqw;
+      }
+      .cat-row .now-tag {
+        font-size: 0.8cqw;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: #ff6b72;
+      }
+      .side-panel:last-child { min-height: 0; }
+      .upnext-list { display: flex; flex-direction: column; overflow: hidden; }
+      .up-row {
+        display: flex;
+        gap: 0.8cqw;
+        align-items: center;
+        padding: 0.5cqw 0.2cqw;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        width: 100%;
+        background: transparent;
+        border-top: 0; border-left: 0; border-right: 0;
+        color: inherit;
+        cursor: pointer;
+        text-align: left;
+        min-height: 0;
+      }
+      .up-row:last-child { border-bottom: 0; }
+      .up-row:hover { background: rgba(255, 255, 255, 0.05); }
+      .up-row .u-code {
+        font-size: 1.05cqw;
+        font-weight: 800;
+        color: #ffb703;
+        font-variant-numeric: tabular-nums;
+        flex: none;
+      }
+      .up-row .u-post {
+        font-size: 1.28cqw;
+        font-weight: 600;
+        line-height: 1.2;
+        color: #e6edf6;
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .up-row .u-meta {
+        font-size: 1cqw;
+        color: #8fa2bb;
+        font-weight: 500;
+        white-space: nowrap;
+        margin-left: auto;
+        flex: none;
+      }
+
+      /* ---- Ticker ---- */
+      .ticker {
+        margin: 0 -1.6cqw;
+        background: #ffb703;
+        color: #1c1503;
+        display: flex;
+        align-items: stretch;
+        overflow: hidden;
+      }
+      .ticker-label {
+        flex: none;
+        display: flex;
+        align-items: center;
+        background: #101828;
+        color: #ffb703;
+        font-weight: 800;
+        font-size: 1.25cqw;
+        letter-spacing: 0.12em;
+        padding: 0.75cqw 1.2cqw;
+        text-transform: uppercase;
+      }
+      .ticker-viewport { overflow: hidden; flex: 1; display: flex; align-items: center; }
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: tickmove 55s linear infinite;
+      }
+      .ticker-track span {
+        font-size: 1.4cqw;
+        font-weight: 700;
+        white-space: nowrap;
+        padding-right: 3.5cqw;
+      }
+      .ticker-track b { font-weight: 800; }
+      @keyframes tickmove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+      /* ============ Preview toolbar (page chrome, not on the stream) ============ */
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 1680px;
+      }
+      .tbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #131c2e;
+        color: #eef2f7;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        padding: 8px 16px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 40px;
+      }
+      .tbtn:hover { background: #1b2942; }
+      .tbtn svg { width: 16px; height: 16px; flex: none; }
+      .toolbar .note {
+        font-size: 13.5px;
+        color: #8fa2bb;
+        width: 100%;
+        text-align: center;
+        margin: 2px 0 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ticker-track { animation: none; }
+        .live-dot, .new-badge { animation: none; }
+        .featured.swap { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- ======= BROADCAST FRAME ======= -->
+      <div class="stage" id="stage">
+        <header class="topbar">
+          <div class="live-chip"><span class="live-dot"></span>LIVE</div>
+          <div>
+            <div class="brand">Jobs <span>Live</span></div>
+            <div class="brand-sub">Government &amp; Private jobs — posted in the last 7 days</div>
+          </div>
+          <div class="topbar-right">
+            <div class="clock" id="clock">--:--</div>
+            <div class="date-line" id="dateline">—</div>
+          </div>
+          <div class="jobs-today">
+            <b id="totalJobs">0</b>
+            <small>JOBS THIS WEEK</small>
+          </div>
+        </header>
+
+        <div class="main">
+          <section class="featured" id="featured" aria-live="off"><!-- JS renders --></section>
+
+          <aside class="side">
+            <div class="side-panel">
+              <div class="side-title">Categories — looping in order</div>
+              <div id="catList"></div>
+            </div>
+            <div class="side-panel" style="flex:1">
+              <div class="side-title">Up next</div>
+              <div class="upnext-list" id="upNext"></div>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="ticker">
+          <div class="ticker-label">Closing soon</div>
+          <div class="ticker-viewport">
+            <div class="ticker-track" id="tickerTrack"></div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ======= PREVIEW CONTROLS ======= -->
+      <div class="toolbar">
+        <button class="tbtn" id="prevBtn" aria-label="Previous job">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+          Prev
+        </button>
+        <button class="tbtn" id="playBtn" aria-label="Pause rotation">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          <span id="playLabel">Pause</span>
+        </button>
+        <button class="tbtn" id="nextBtn" aria-label="Next job">
+          Next
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
+        </button>
+        <p class="note">
+          Preview with sample listings — the live job feed plugs into this same screen at launch.
+          Each job shows for ~25 seconds; categories loop Government → Banking → Railway → Teaching → IT &amp; Software.
+          Landscape 16:9, as the stream will run.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      /* ================= DATA (sample feed) ================= */
+      var CATS = [
+        { id: "govt",    name: "Government",   group: "Government", color: "#e86a10" },
+        { id: "banking", name: "Banking",      group: "Government", color: "#0e9594" },
+        { id: "railway", name: "Railway",      group: "Government", color: "#d92d20" },
+        { id: "teaching",name: "Teaching",     group: "Government", color: "#12805c" },
+        { id: "it",      name: "IT & Software",group: "Private",    color: "#2563eb" }
+      ];
+      function catById(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return CATS[0]; }
+
+      /* posted / last are ISO dates; last date is the hard cut-off, window is 7 days */
+      var JOBS = [
+        /* ---- Government ---- */
+        { code: "JOB 1001", cat: "govt", post: "SSC CGL 2026 — Combined Graduate Level", org: "Staff Selection Commission", vacancies: "14,582 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "ssc.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 1002", cat: "govt", post: "SSC GD Constable 2027", org: "Staff Selection Commission · CAPF / SSF / Rifleman", vacancies: "25,487 posts", qual: "10th pass", loc: "All India", posted: "2026-11-30", last: "2026-12-31", site: "ssc.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 1003", cat: "govt", post: "UPPSC PCS 2026 — Provincial Civil Services", org: "Uttar Pradesh Public Service Commission", vacancies: "210 posts", qual: "Graduate", loc: "Uttar Pradesh", posted: "2026-11-29", last: "2027-01-02", site: "uppsc.up.nic.in", exp: "Freshers welcome" },
+        { code: "JOB 1004", cat: "govt", post: "UPSC Civil Services (Prelims) 2027", org: "Union Public Service Commission · IAS / IPS / IFS", vacancies: "1,056 posts", qual: "Graduate", loc: "All India", posted: "2026-11-28", last: "2026-12-22", site: "upsc.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 1005", cat: "govt", post: "India Post GDS — Gramin Dak Sevak", org: "Department of Posts", vacancies: "21,413 posts", qual: "10th pass", loc: "All India", posted: "2026-11-26", last: "2026-12-03", site: "indiapostgdsonline.gov.in", exp: "Freshers welcome" },
+
+        /* ---- Banking ---- */
+        { code: "JOB 2001", cat: "banking", post: "IBPS PO XV — Probationary Officers", org: "Institute of Banking Personnel Selection", vacancies: "5,208 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-21", site: "ibps.in", exp: "Freshers welcome" },
+        { code: "JOB 2002", cat: "banking", post: "SBI Clerk — Junior Associates", org: "State Bank of India", vacancies: "13,735 posts", qual: "Graduate", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "sbi.co.in", exp: "Freshers welcome" },
+        { code: "JOB 2003", cat: "banking", post: "RBI Assistant 2026", org: "Reserve Bank of India", vacancies: "450 posts", qual: "Graduate · 50% marks", loc: "All India", posted: "2026-11-27", last: "2026-12-18", site: "rbi.org.in", exp: "Freshers welcome" },
+        { code: "JOB 2004", cat: "banking", post: "IBPS RRB Clerk — Office Assistant", org: "Institute of Banking Personnel Selection · Regional Rural Banks", vacancies: "8,023 posts", qual: "Graduate", loc: "All India", posted: "2026-11-26", last: "2026-12-08", site: "ibps.in", exp: "Freshers welcome" },
+
+        /* ---- Railway ---- */
+        { code: "JOB 3001", cat: "railway", post: "RRB NTPC (Graduate) 2026", org: "Railway Recruitment Board · Goods Guard / Sr. Clerk / CA", vacancies: "11,558 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 3002", cat: "railway", post: "RRB Group D — Level 1 Posts", org: "Railway Recruitment Board · Track Maintainer / Assistant Pointsman", vacancies: "32,438 posts", qual: "10th pass / ITI", loc: "All India", posted: "2026-11-30", last: "2027-01-22", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 3003", cat: "railway", post: "RRB ALP — Assistant Loco Pilot", org: "Railway Recruitment Board", vacancies: "18,799 posts", qual: "ITI / Diploma", loc: "All India", posted: "2026-11-28", last: "2026-12-19", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 3004", cat: "railway", post: "RRB Technician Grade I & III", org: "Railway Recruitment Board", vacancies: "9,144 posts", qual: "ITI", loc: "All India", posted: "2026-11-26", last: "2026-12-09", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+
+        /* ---- Teaching ---- */
+        { code: "JOB 4001", cat: "teaching", post: "CTET February 2027 — Paper I & II", org: "CBSE · Central Teacher Eligibility Test", vacancies: "Eligibility test", qual: "12th / Graduate + B.Ed", loc: "All India", posted: "2026-12-01", last: "2026-12-17", site: "ctet.nic.in", exp: "Freshers welcome" },
+        { code: "JOB 4002", cat: "teaching", post: "KVS Teaching Recruitment 2026", org: "Kendriya Vidyalaya Sangathan · PRT / TGT / PGT", vacancies: "13,404 posts", qual: "Graduate + B.Ed", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "kvsangathan.nic.in", exp: "Freshers welcome" },
+        { code: "JOB 4003", cat: "teaching", post: "UPTET 2026 — Primary & Upper Primary", org: "UP Exam Regulatory Authority", vacancies: "Eligibility test", qual: "Graduate + B.Ed / D.El.Ed", loc: "Uttar Pradesh", posted: "2026-11-29", last: "2026-12-24", site: "updeled.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 4004", cat: "teaching", post: "DSSSB PRT / TGT Teacher", org: "Delhi Subordinate Services Selection Board", vacancies: "4,218 posts", qual: "Graduate + B.Ed + CTET", loc: "Delhi", posted: "2026-11-27", last: "2026-12-14", site: "dsssb.delhi.gov.in", exp: "Freshers welcome" },
+        { code: "JOB 4005", cat: "teaching", post: "EMRS Teaching Staff 2026", org: "Eklavya Model Residential Schools · NESTS", vacancies: "7,267 posts", qual: "Graduate + B.Ed", loc: "All India", posted: "2026-11-26", last: "2026-12-23", site: "emrs.tribal.gov.in", exp: "Freshers welcome" },
+
+        /* ---- IT & Software (Private) ---- */
+        { code: "JOB 5001", cat: "it", post: "Data Analyst — Fresher", org: "Tata Consultancy Services", vacancies: "Multiple openings", qual: "Graduate · SQL, Excel", loc: "Hyderabad", posted: "2026-12-02", last: "2026-12-31", site: "tcs.com/careers", exp: "Freshers welcome", salary: "₹4–6.5 LPA", mode: "Hybrid" },
+        { code: "JOB 5002", cat: "it", post: "Software Developer — Java / Spring", org: "Infosys", vacancies: "Multiple openings", qual: "B.E. / B.Tech", loc: "Pune", posted: "2026-12-01", last: "2026-12-28", site: "infosys.com/careers", exp: "1–3 yrs experience", salary: "₹6–9 LPA", mode: "Office" },
+        { code: "JOB 5003", cat: "it", post: "Frontend Developer — React", org: "Zerodha", vacancies: "2 openings", qual: "B.Tech / Portfolio", loc: "Bengaluru", posted: "2026-11-30", last: "2026-12-20", site: "zerodha.com/careers", exp: "2+ yrs experience", salary: "₹12–18 LPA", mode: "Work from home" },
+        { code: "JOB 5004", cat: "it", post: "Data Scientist — ML Models", org: "Flipkart", vacancies: "5 openings", qual: "B.Tech / M.Tech · Python, ML", loc: "Bengaluru", posted: "2026-11-28", last: "2026-12-18", site: "flipkartcareers.com", exp: "3+ yrs experience", salary: "₹18–28 LPA", mode: "Hybrid" },
+        { code: "JOB 5005", cat: "it", post: "IT Support Engineer — L1", org: "Wipro", vacancies: "Multiple openings", qual: "Any graduate", loc: "Chennai", posted: "2026-11-27", last: "2026-12-15", site: "careers.wipro.com", exp: "Freshers welcome", salary: "₹3.5–5 LPA", mode: "Office" }
+      ];
+
+      /* ================= HELPERS ================= */
+      var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      function parseD(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+      function fmtD(d) { return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+      function todayStart() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+      function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+      /* Playlist: categories in order, newest first inside each category */
+      var PLAYLIST = [];
+      CATS.forEach(function (c) {
+        JOBS.filter(function (j) { return j.cat === c.id; })
+          .sort(function (a, b) { return parseD(b.posted) - parseD(a.posted); })
+          .forEach(function (j) { PLAYLIST.push(j); });
+      });
+      var counts = {};
+      PLAYLIST.forEach(function (j) { counts[j.cat] = (counts[j.cat] || 0) + 1; });
+
+      /* ================= RENDER: featured ================= */
+      var featuredEl = document.getElementById("featured");
+      var DURATION = 25000;
+      var idx = 0, elapsed = 0, playing = true, lastTick = null;
+
+      function isNew(job) { return daysBetween(parseD(job.posted), todayStart()) <= 1; }
+
+      function renderFeatured() {
+        var job = PLAYLIST[idx];
+        var cat = catById(job.cat);
+        var now = todayStart();
+        var left = daysBetween(now, parseD(job.last));
+        var leftTxt, leftCls;
+        if (left <= 0) { leftTxt = "Last day today"; leftCls = ""; }
+        else if (left === 1) { leftTxt = "Closing tomorrow"; leftCls = ""; }
+        else { leftTxt = left + " days left to apply"; leftCls = left > 10 ? "ok" : ""; }
+
+        /* position inside its category */
+        var inCat = PLAYLIST.filter(function (j) { return j.cat === job.cat; });
+        var pos = inCat.indexOf(job) + 1;
+
+        var badges = "";
+        if (job.exp) {
+          badges += '<span class="badge' + (job.exp.indexOf("Freshers") === 0 ? " green" : "") + '">' + esc(job.exp) + "</span>";
+        }
+        if (job.salary) badges += '<span class="badge money">' + esc(job.salary) + "</span>";
+        if (job.mode) badges += '<span class="badge">' + esc(job.mode) + "</span>";
+
+        featuredEl.style.setProperty("--cat", cat.color);
+        featuredEl.innerHTML =
+          '<div class="feat-head">' +
+            '<span class="cat-band">' + esc(cat.group === cat.name ? cat.name : cat.group + " · " + cat.name) + "</span>" +
+            (isNew(job) ? '<span class="new-badge">NEW</span>' : "") +
+            '<span class="posted-line">Posted ' + fmtD(parseD(job.posted)) + "</span>" +
+            '<div class="code-block"><div class="code">' + esc(job.code) + '</div>' +
+            '<div class="code-hint">Note the code — link is in the description</div></div>' +
+          "</div>" +
+          '<h1 class="post-title">' + esc(job.post) + "</h1>" +
+          '<div class="org-line">' + esc(job.org) + "</div>" +
+          '<div class="details">' +
+            '<div class="detail"><div class="d-label">Vacancies</div><div class="d-value">' + esc(job.vacancies) + "</div></div>" +
+            '<div class="detail"><div class="d-label">Qualification</div><div class="d-value">' + esc(job.qual) + "</div></div>" +
+            '<div class="detail"><div class="d-label">Location</div><div class="d-value">' + esc(job.loc) + "</div></div>" +
+            '<div class="detail deadline"><div class="d-label">Last date to apply</div><div class="d-value">' + fmtD(parseD(job.last)) + '</div><div class="d-sub ' + leftCls + '">' + leftTxt + "</div></div>" +
+          "</div>" +
+          '<div class="feat-foot">' + badges +
+            '<span class="apply-line">Apply on the official site: <b>' + esc(job.site) + "</b></span>" +
+          "</div>" +
+          '<div class="progress-meta"><span>' + esc(cat.name) + '</span><span>Job ' + pos + " of " + inCat.length + "</span></div>" +
+          '<div class="progress-track"><div class="progress-fill" id="pfill"></div></div>';
+
+        featuredEl.classList.remove("swap");
+        void featuredEl.offsetWidth;
+        featuredEl.classList.add("swap");
+        renderSide();
+      }
+
+      /* ================= RENDER: sidebar ================= */
+      var catListEl = document.getElementById("catList");
+      var upNextEl = document.getElementById("upNext");
+
+      function renderSide() {
+        var cur = PLAYLIST[idx].cat;
+        var html = "", lastGroup = "";
+        CATS.forEach(function (c) {
+          if (c.group !== lastGroup) { html += '<div class="group-label">' + esc(c.group) + "</div>"; lastGroup = c.group; }
+          var active = c.id === cur;
+          html +=
+            '<button class="cat-row' + (active ? " active" : "") + '" style="--cat:' + c.color + '" data-cat="' + c.id + '">' +
+              '<span class="dot"></span>' + esc(c.name) +
+              (active ? '<span class="now-tag">ON AIR</span>' : "") +
+              '<span class="count">' + (counts[c.id] || 0) + "</span>" +
+            "</button>";
+        });
+        catListEl.innerHTML = html;
+
+        var up = "";
+        for (var k = 1; k <= 4; k++) {
+          var j = PLAYLIST[(idx + k) % PLAYLIST.length];
+          var c = catById(j.cat);
+          up +=
+            '<button class="up-row" data-jump="' + ((idx + k) % PLAYLIST.length) + '">' +
+              '<span class="u-code">' + esc(j.code) + "</span>" +
+              '<span class="u-post">' + esc(j.post) + "</span>" +
+              '<span class="u-meta">' + esc(c.name) + " · " + fmtD(parseD(j.last)) + "</span>" +
+            "</button>";
+        }
+        upNextEl.innerHTML = up;
+      }
+
+      catListEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        for (var i = 0; i < PLAYLIST.length; i++) {
+          if (PLAYLIST[i].cat === btn.getAttribute("data-cat")) { goTo(i); return; }
+        }
+      });
+      upNextEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-jump]");
+        if (btn) goTo(+btn.getAttribute("data-jump"));
+      });
+
+      /* ================= RENDER: ticker ================= */
+      (function buildTicker() {
+        var soon = JOBS.slice().sort(function (a, b) { return parseD(a.last) - parseD(b.last); }).slice(0, 8);
+        var items = soon.map(function (j) {
+          return "<span>LAST DATE <b>" + fmtD(parseD(j.last)).toUpperCase() + "</b> — " + esc(j.post) + " · " + esc(j.vacancies) + " · <b>" + esc(j.code) + "</b></span>";
+        }).join("");
+        document.getElementById("tickerTrack").innerHTML = items + items; /* duplicate for seamless loop */
+        document.getElementById("totalJobs").textContent = PLAYLIST.length;
+      })();
+
+      /* ================= CLOCK (IST) ================= */
+      function tickClock() {
+        var now = new Date();
+        document.getElementById("clock").textContent =
+          now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase() + " IST";
+        document.getElementById("dateline").textContent =
+          now.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      /* ================= ROTATION ================= */
+      function goTo(i) {
+        idx = ((i % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+        elapsed = 0;
+        renderFeatured();
+      }
+      function frame(ts) {
+        if (lastTick === null) lastTick = ts;
+        var dt = ts - lastTick;
+        lastTick = ts;
+        if (playing) {
+          elapsed += dt;
+          if (elapsed >= DURATION) { goTo(idx + 1); }
+          var fill = document.getElementById("pfill");
+          if (fill) fill.style.width = Math.min(100, (elapsed / DURATION) * 100) + "%";
+        }
+        requestAnimationFrame(frame);
+      }
+
+      var playBtn = document.getElementById("playBtn");
+      function setPlaying(p) {
+        playing = p;
+        document.getElementById("playLabel").textContent = p ? "Pause" : "Play";
+        document.getElementById("playIcon").innerHTML = p
+          ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        playBtn.setAttribute("aria-label", p ? "Pause rotation" : "Resume rotation");
+      }
+      playBtn.addEventListener("click", function () { setPlaying(!playing); });
+      document.getElementById("nextBtn").addEventListener("click", function () { goTo(idx + 1); });
+      document.getElementById("prevBtn").addEventListener("click", function () { goTo(idx - 1); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") goTo(idx + 1);
+        else if (e.key === "ArrowLeft") goTo(idx - 1);
+        else if (e.key === " " && e.target === document.body) { e.preventDefault(); setPlaying(!playing); }
+      });
+
+      renderFeatured();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
