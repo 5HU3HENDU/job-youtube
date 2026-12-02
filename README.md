@@ -104,12 +104,13 @@ Three buckets:
   live DVR — the stream continues for everyone else). Job sits on screen
   ~25s, plenty of time to screenshot.
 - **QR — BACK IN 2 Dec** (Shiva: "let's use node-qrcode" + "add qr too"):
-  generated on the fly in the browser with node-qrcode
-  (https://cdn.jsdelivr.net/npm/qrcode@1.5.4/lib/browser.min.js — the
-  build/qrcode.min.js path 404s), `QRCode.toCanvas` per job at rotation from
-  the job's official URL, error correction level H, plain black on white. No
-  pre-generated image files, no data URIs — new jobs get a QR instantly and
-  the page file stays small (~26 KB).
+  generated on the fly in the browser with node-qrcode, `QRCode.toCanvas`
+  per job at rotation from the job's official URL, error correction level H,
+  plain black on white. **The library is BUNDLED INTO the page file** (v5,
+  2 Dec) — no CDN script tag: v4 loaded it from jsdelivr and the QR came
+  out blank when the CDN didn't load, with the failure swallowed silently.
+  Draw failures now show a visible "QR failed — type the address" state.
+  No pre-generated image files, no data URIs — new jobs get a QR instantly.
 - NO job code on the card (Shiva: "remove the job ID too"). NO description
   index (Shiva: "no need to provide description"). NO links in the stream
   description (Shiva: "no links in description").
@@ -137,7 +138,7 @@ Three buckets:
   for private). Private tiles also show work mode (WFH / Hybrid / Office) +
   salary.
 
-## Screen layout — DECIDED (v4, 2 Dec — the actual broadcast page, nothing else)
+## Screen layout — DECIDED (v7, 2 Dec — the actual broadcast page, nothing else)
 
 The page IS the 16:9 broadcast frame, full-screen. No preview toolbar (Prev /
 Pause / Next), no explainer text below the stage — Shiva: "just show me the
@@ -163,10 +164,23 @@ only from the real feed, shown on the category chips). No job code.
   block, apply-alt line) freed ~16cqw — then the card went UNDERFULL, a big
   blank white void in the middle (diagnosed on laptop 2 Dec 11:16, Shiva:
   "Why doesn't it look good on laptop screen?"). v4 (Shiva: "fit the things
-  comfortably across screen and viewport") fixes it: type scaled up (title
-  4.3→5.2cqw, APPLY AT 3.1→3.7cqw), content distributed with space-between,
-  QR apply row ~12cqw tall, font stylesheet preloaded so the title doesn't
-  swap fonts on load — card reads full at laptop and phone widths.
+  comfortably across screen and viewport") scaled type up and brought the QR
+  back — but its audit (2 Dec 11:28–11:32) found THREE failures: QR canvas
+  blank (CDN library didn't load, failure swallowed silently), rotation
+  stalled (requestAnimationFrame pauses in background tabs), middle void
+  still there. v5 (Shiva: "Let's fix them all") fixed all three: library
+  bundled into the page, rotation on a setInterval + Date.now timer, middle
+  restructured as a 2×2 details grid + red deadline panel — but the grid
+  OVERFLOWED into the apply block (APPLY AT on top of "All India", badge
+  behind the site address, QR over the deadline panel). v6 restructured the
+  details band to a single 3-column row and trimmed sizes — desktop clean,
+  but phone still overlapped (badge on APPLY AT, deadline panel crossing
+  the divider). v7 (current): rows compress (min-height:0 + flex-shrink
+  through the column), deadline panel clips internally, and a ≤680px
+  container query shrinks title/details/badges/apply/QR together at phone
+  widths — no overlap, no empty band, no clipping at desktop or phone
+  widths. Font stylesheet preloaded so the title doesn't swap fonts on
+  load.
 
 ## Rotation loop — DECIDED
 
