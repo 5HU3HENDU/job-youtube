@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>Jobs Live Page</title>
+    <title>Jobs for Adults</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,14 +35,13 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 14px;
-        padding: 16px 12px 20px;
+        padding: 10px;
       }
 
       /* ============ STAGE — the 16:9 broadcast frame ============ */
       .stage {
         container-type: inline-size;
-        width: min(100%, calc((100dvh - 40px) * 16 / 9), 1680px);
+        width: min(100%, calc((100dvh - 20px) * 16 / 9));
         aspect-ratio: 16 / 9;
         background:
           radial-gradient(120% 90% at 85% -10%, rgba(255, 183, 3, 0.07), transparent 55%),
@@ -52,30 +51,33 @@
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        padding: 1.4cqw 1.6cqw 0;
+        padding: 1.3cqw 1.8cqw 0;
         box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
       }
 
-      /* ---- Top bar: LIVE + brand only ---- */
+      /* ---- Top bar: brand left, LIVE chip right ---- */
       .topbar {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 1.2cqw;
       }
       .live-chip {
         display: inline-flex;
         align-items: center;
-        gap: 0.55cqw;
+        gap: 0.6cqw;
         background: #e8262f;
         color: #fff;
         font-weight: 800;
-        font-size: 1.2cqw;
+        font-size: 1.3cqw;
         letter-spacing: 0.14em;
-        padding: 0.4cqw 0.9cqw;
-        border-radius: 0.45cqw;
+        line-height: 1.15;
+        padding: 0.48cqw 1.05cqw;
+        border-radius: 0.5cqw;
+        flex: none;
       }
       .live-dot {
-        width: 0.72cqw; height: 0.72cqw; min-width: 6px; min-height: 6px;
+        width: 0.8cqw; height: 0.8cqw; min-width: 6px; min-height: 6px;
         border-radius: 50%;
         background: #fff;
         animation: pulse 1.6s ease-in-out infinite;
@@ -84,39 +86,33 @@
       .brand {
         font-family: "Barlow Condensed", sans-serif;
         font-weight: 700;
-        font-size: 2.3cqw;
+        font-size: 2.65cqw;
         letter-spacing: 0.04em;
         line-height: 1;
         text-transform: uppercase;
       }
       .brand span { color: #ffb703; }
-      .brand-sub {
-        font-size: 1cqw;
-        color: #93a5bd;
-        font-weight: 500;
-        margin-left: 1cqw;
-        letter-spacing: 0.02em;
-      }
 
       /* ---- Category chips ---- */
       .chips {
         display: flex;
-        gap: 0.7cqw;
+        gap: 0.8cqw;
         flex-wrap: wrap;
         margin-top: 1.1cqw;
-        padding-bottom: 1.1cqw;
+        padding-bottom: 1.05cqw;
         border-bottom: 1px solid rgba(255, 255, 255, 0.09);
       }
       .chip {
         display: inline-flex;
         align-items: center;
-        gap: 0.55cqw;
+        gap: 0.6cqw;
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.12);
         color: #c8d3e2;
-        font-size: 1.25cqw;
+        font-size: 1.3cqw;
         font-weight: 600;
-        padding: 0.42cqw 0.85cqw;
+        line-height: 1.15;
+        padding: 0.42cqw 0.95cqw;
         border-radius: 99px;
         cursor: pointer;
         min-height: 0;
@@ -144,7 +140,7 @@
       .main {
         flex: 1;
         min-height: 0;
-        padding: 1.15cqw 0 1.05cqw;
+        padding: 1.15cqw 0 1cqw;
         display: flex;
       }
       .featured {
@@ -153,11 +149,11 @@
         background: #ffffff;
         color: #101828;
         border-radius: 1cqw;
-        padding: 1.15cqw 2cqw 1cqw;
+        padding: 1cqw 2.4cqw 0.9cqw;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 0.8cqw;
+        gap: 0.5cqw;
         overflow: hidden;
         position: relative;
       }
@@ -166,13 +162,16 @@
         flex-direction: column;
         flex: 1 1 auto;
         justify-content: space-between;
-        gap: 0.6cqw;
+        gap: 0.38cqw;
         min-height: 0;
         flex-shrink: 1;
       }
-      /* Every row inside the featured column must be able to compress instead
-         of spilling over the row below it (the phone-width overlap bug) */
-      .feat-main > * { min-height: 0; flex-shrink: 1; }
+      /* Every row inside the featured column keeps its natural height
+         (flex: none): the sizes in this stylesheet are budgeted so the rows
+         add up to less than the card height at any viewport, and
+         space-between turns the slack into breathing room. A row can never
+         be squashed into — or clipped by — the row below it. */
+      .feat-main > * { flex: none; }
       .featured.swap { animation: swapIn 0.45s ease both; }
       @keyframes swapIn {
         from { opacity: 0; transform: translateY(1.2cqw); }
@@ -189,48 +188,48 @@
         font-weight: 800;
         font-size: 1.5cqw;
         letter-spacing: 0.1em;
+        line-height: 1.15;
         text-transform: uppercase;
         color: #fff;
-        padding: 0.55cqw 1.05cqw;
-        border-radius: 0.45cqw;
+        padding: 0.48cqw 1.1cqw;
+        border-radius: 0.5cqw;
         background: var(--cat, #333);
       }
       .new-badge {
         background: #e8262f;
         color: #fff;
         font-weight: 800;
-        font-size: 1.4cqw;
+        font-size: 1.5cqw;
         letter-spacing: 0.12em;
-        padding: 0.55cqw 0.9cqw;
-        border-radius: 0.45cqw;
+        line-height: 1.15;
+        padding: 0.48cqw 1cqw;
+        border-radius: 0.5cqw;
         animation: pulse 1.6s ease-in-out infinite;
       }
       .post-title {
         font-family: "Barlow Condensed", sans-serif;
         font-weight: 700;
-        font-size: 4.9cqw;
-        line-height: 0.98;
+        font-size: 4.15cqw;
+        line-height: 1;
         text-transform: uppercase;
         letter-spacing: 0.005em;
-        margin: 0.3cqw 0 0;
+        margin: 0;
       }
       .org-line {
         font-size: 2.05cqw;
         font-weight: 600;
         color: #344054;
-        margin-top: 0.2cqw;
-        line-height: 1.2;
+        margin-top: 0;
+        line-height: 1.15;
       }
       /* Details band: one row of three facts + the dates stack (Date posted /
          days left / Last Date to Apply, one below another) — sized to fit
          inside the frame so it never spills into the apply row below */
       .details {
         display: flex;
-        gap: 1.6cqw;
+        gap: 2cqw;
         border-top: 2px solid #eaecf0;
-        padding-top: 0.9cqw;
-        min-height: 0;
-        flex-shrink: 1;
+        padding-top: 0.65cqw;
       }
       .details-grid {
         flex: 1.6;
@@ -242,33 +241,32 @@
         align-content: center;
       }
       .detail .d-label {
-        font-size: 1.28cqw;
+        font-size: 1.38cqw;
         font-weight: 700;
         letter-spacing: 0.13em;
+        line-height: 1.15;
         text-transform: uppercase;
         color: #98a2b3;
       }
       .detail .d-value {
-        font-size: 2.35cqw;
+        font-size: 2.45cqw;
         font-weight: 700;
         line-height: 1.12;
-        margin-top: 0.3cqw;
+        margin-top: 0.28cqw;
       }
       /* Dates stack: the three date facts together in one panel, one below
          another — Date posted, days left, Last Date to Apply */
       .dates-stack {
         flex: 1;
-        min-height: 0;
         min-width: 0;
-        overflow: hidden;
         background: #fef3f2;
         border: 1.5px solid #fecdca;
         border-radius: 0.8cqw;
-        padding: 0.62cqw 1.25cqw;
+        padding: 0.36cqw 1.3cqw;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 0.36cqw;
+        gap: 0.24cqw;
       }
       .dates-row {
         display: flex;
@@ -279,25 +277,26 @@
       }
       .dates-row + .dates-row {
         border-top: 1px solid #fecdca;
-        padding-top: 0.36cqw;
+        padding-top: 0.24cqw;
       }
       .dates-label {
-        font-size: 1.22cqw;
+        font-size: 1.28cqw;
         font-weight: 800;
         letter-spacing: 0.12em;
+        line-height: 1.15;
         text-transform: uppercase;
         color: #b42318;
         white-space: nowrap;
       }
       .dates-value {
-        font-size: 1.8cqw;
+        font-size: 1.72cqw;
         font-weight: 800;
         line-height: 1.1;
         color: #7a271a;
         white-space: nowrap;
       }
       .dates-left {
-        font-size: 2.3cqw;
+        font-size: 2.05cqw;
         font-weight: 800;
         line-height: 1.05;
         color: #d92d20;
@@ -309,14 +308,12 @@
         align-items: center;
         gap: 0.8cqw;
         flex-wrap: wrap;
-        flex: 0 1 auto;
-        min-height: 0;
-        flex-shrink: 1;
       }
       .badge {
-        font-size: 1.42cqw;
+        font-size: 1.45cqw;
         font-weight: 700;
-        padding: 0.48cqw 1.05cqw;
+        line-height: 1.15;
+        padding: 0.36cqw 1.1cqw;
         border-radius: 99px;
         background: #eef4ff;
         color: #175cd3;
@@ -328,27 +325,27 @@
       /* ---- Apply row: big APPLY AT line + live QR (node-qrcode) ---- */
       .apply-row {
         border-top: 2px solid #eaecf0;
-        padding-top: 1cqw;
+        padding-top: 0.8cqw;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.6cqw;
-        flex: 0 1 auto;
-        min-height: 0;
-        flex-shrink: 1;
+        gap: 2cqw;
+        flex: none;
       }
       .apply-main { min-width: 0; flex: 1; }
       .apply-label {
-        font-size: 1.28cqw;
+        font-size: 1.35cqw;
         font-weight: 800;
         letter-spacing: 0.16em;
+        line-height: 1.15;
         text-transform: uppercase;
         color: #98a2b3;
       }
       .apply-site {
-        font-size: 3.95cqw;
+        font-size: 4.15cqw;
         font-weight: 800;
-        line-height: 1.05;
+        line-height: 1.18;
+        padding-bottom: 0.12cqw;
         color: #101828;
         letter-spacing: 0.01em;
         white-space: nowrap;
@@ -360,27 +357,26 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.35cqw;
         background: #fff;
         border: 1.5px solid #101828;
         border-radius: 0.7cqw;
-        padding: 0.55cqw 0.55cqw 0.45cqw;
+        padding: 0.35cqw;
         line-height: 0;
       }
       .qr-box canvas {
-        width: 11cqw !important;
-        height: 11cqw !important;
+        width: 12.5cqw !important;
+        height: 12.5cqw !important;
         display: block;
         image-rendering: pixelated;
       }
       .qr-error {
         display: none;
-        width: 11cqw;
-        height: 11cqw;
+        width: 12.5cqw;
+        height: 12.5cqw;
         align-items: center;
         justify-content: center;
         text-align: center;
-        font-size: 1.15cqw;
+        font-size: 1.3cqw;
         font-weight: 700;
         line-height: 1.35;
         color: #b42318;
@@ -388,16 +384,6 @@
       }
       .qr-box.failed canvas { display: none; }
       .qr-box.failed .qr-error { display: flex; }
-      .qr-box.failed .qr-caption { color: #b42318; }
-      .qr-caption {
-        font-size: 1.18cqw;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #101828;
-        line-height: 1;
-        white-space: nowrap;
-      }
 
       /* ---- Bottom strip: position left, date + time bottom-right, loader under ---- */
       .stage-foot {
@@ -405,11 +391,12 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 1cqw;
-        padding: 0.15cqw 0 0.7cqw;
+        padding: 0.2cqw 0 0.7cqw;
       }
       .pos-line {
-        font-size: 1cqw;
+        font-size: 1.15cqw;
         font-weight: 700;
+        line-height: 1.15;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #8fa2bb;
@@ -417,17 +404,18 @@
       }
       .pos-line b { color: #e6edf6; }
       .clockline {
-        font-size: 1cqw;
+        font-size: 1.15cqw;
         font-weight: 500;
+        line-height: 1.15;
         color: #63748e;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
       .progress-track {
-        height: 0.4cqw;
+        height: 0.35cqw;
         min-height: 3px;
         background: rgba(255, 255, 255, 0.08);
-        margin: 0 -1.6cqw;
+        margin: 0 -1.8cqw;
       }
       .progress-fill {
         height: 100%;
@@ -437,33 +425,38 @@
       }
 
       /* ---- Small stage (phone widths): fixed-pixel minimums (borders, dot
-         sizes, the QR box) stop scaling with cqw down here, so the featured
-         column runs out of height and its rows spill over each other. Shrink
-         every row of the card so the badge row, the deadline panel and the
-         apply row each keep their own space, with clear air between them. */
+         sizes) stop scaling with cqw down here and eat relatively more of
+         the frame, so every row of the card is budgeted a touch tighter
+         than the desktop sizes — same rule as above: rows keep their
+         natural height and the slack becomes air between them. */
       @container (max-width: 680px) {
-        .stage { padding: 1.2cqw 1.6cqw 0; }
-        .chips { margin-top: 0.9cqw; padding-bottom: 0.9cqw; }
-        .main { padding: 1cqw 0 0.9cqw; }
-        .featured { padding: 1.15cqw 1.7cqw 1cqw; gap: 0.6cqw; }
-        .feat-main { gap: 0.35cqw; }
-        .cat-band, .new-badge { padding: 0.4cqw 0.85cqw; }
-        .post-title { font-size: 4.6cqw; margin-top: 0.25cqw; }
-        .org-line { font-size: 1.9cqw; margin-top: 0.1cqw; }
-        .details { padding-top: 0.75cqw; gap: 1.2cqw; }
-        .detail .d-value { font-size: 2.15cqw; margin-top: 0.2cqw; }
-        .dates-stack { padding: 0.55cqw 0.95cqw; gap: 0.35cqw; }
-        .dates-row + .dates-row { padding-top: 0.35cqw; }
-        .dates-value { font-size: 1.7cqw; }
-        .dates-left { font-size: 2.1cqw; }
-        .badge { font-size: 1.35cqw; padding: 0.38cqw 0.85cqw; }
-        .apply-row { padding-top: 0.75cqw; gap: 1.2cqw; }
-        .apply-site { font-size: 3.5cqw; }
-        .qr-box { padding: 0.4cqw 0.4cqw 0.35cqw; gap: 0.25cqw; }
-        .qr-box canvas { width: 9cqw !important; height: 9cqw !important; }
-        .qr-error { width: 9cqw; height: 9cqw; }
-        .qr-caption { font-size: 1.05cqw; }
-        .stage-foot { padding-bottom: 0.55cqw; }
+        .stage { padding: 1.25cqw 1.6cqw 0; }
+        .progress-track { margin: 0 -1.6cqw; }
+        .brand { font-size: 3.05cqw; }
+        .chips { margin-top: 1.05cqw; padding-bottom: 1.05cqw; }
+        .chip { font-size: 1.5cqw; padding: 0.42cqw 0.95cqw; }
+        .main { padding: 1.15cqw 0 1cqw; }
+        .featured { padding: 1cqw 1.9cqw 0.9cqw; gap: 0.48cqw; }
+        .feat-main { gap: 0.36cqw; }
+        .cat-band, .new-badge { font-size: 1.45cqw; padding: 0.44cqw 0.95cqw; }
+        .post-title { font-size: 3.95cqw; margin: 0; }
+        .org-line { font-size: 1.98cqw; margin: 0; }
+        .details { padding-top: 0.65cqw; gap: 1.5cqw; }
+        .detail .d-label { font-size: 1.3cqw; }
+        .detail .d-value { font-size: 2.3cqw; margin-top: 0.25cqw; }
+        .dates-stack { padding: 0.32cqw 1.05cqw; gap: 0.22cqw; }
+        .dates-row + .dates-row { padding-top: 0.22cqw; }
+        .dates-label { font-size: 1.22cqw; }
+        .dates-value { font-size: 1.68cqw; }
+        .dates-left { font-size: 2cqw; }
+        .badge { font-size: 1.4cqw; padding: 0.36cqw 0.95cqw; }
+        .apply-row { padding-top: 0.75cqw; gap: 1.5cqw; }
+        .apply-label { font-size: 1.28cqw; }
+        .apply-site { font-size: 3.9cqw; }
+        .qr-box { padding: 0.32cqw; }
+        .qr-box canvas { width: 10.5cqw !important; height: 10.5cqw !important; }
+        .qr-error { width: 10.5cqw; height: 10.5cqw; }
+        .stage-foot { padding-bottom: 0.6cqw; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -477,9 +470,8 @@
       <!-- ======= BROADCAST FRAME ======= -->
       <div class="stage" id="stage">
         <header class="topbar">
+          <div class="brand">Jobs for <span>Adults</span></div>
           <div class="live-chip"><span class="live-dot"></span>LIVE</div>
-          <div class="brand">Jobs <span>Live</span></div>
-          <div class="brand-sub">Government &amp; private jobs — posted in the last 7 days</div>
         </header>
 
         <nav class="chips" id="chipRow" aria-label="Job categories"><!-- JS renders --></nav>
@@ -643,12 +635,8 @@ Minimum version required to store current data is: `+i+`.
         var box = document.getElementById("qrBox");
         if (!canvas) return;
         function fail(msg) {
-          console.error("[Jobs Live] QR draw failed: " + msg);
-          if (box) {
-            box.classList.add("failed");
-            var cap = box.querySelector(".qr-caption");
-            if (cap) cap.textContent = "QR failed — type the address";
-          }
+          console.error("[Jobs for Adults] QR draw failed: " + msg);
+          if (box) box.classList.add("failed");
         }
         if (typeof QRCode === "undefined" || !QRCode.toCanvas) { fail("QRCode library missing"); return; }
         var url = String(job.url || job.site || "").trim();
@@ -656,7 +644,7 @@ Minimum version required to store current data is: `+i+`.
         try {
           QRCode.toCanvas(canvas, url, {
             errorCorrectionLevel: "H",
-            margin: 2,
+            margin: 1,
             width: 420,
             color: { dark: "#000000", light: "#ffffff" }
           }, function (err) { if (err) fail(err && err.message ? err.message : err); });
@@ -715,7 +703,7 @@ Minimum version required to store current data is: `+i+`.
               '<div class="apply-label">Apply at</div>' +
               '<div class="apply-site">' + esc(job.site) + "</div>" +
             "</div>" +
-            '<div class="qr-box" id="qrBox"><canvas id="qrCanvas" width="420" height="420" aria-label="QR code for ' + esc(job.site) + '"></canvas><div class="qr-error">QR could not be drawn — type the address</div><div class="qr-caption">Scan to apply</div></div>' +
+            '<div class="qr-box" id="qrBox"><canvas id="qrCanvas" width="420" height="420" aria-label="QR code for ' + esc(job.site) + '"></canvas><div class="qr-error">QR could not be drawn — type the address</div></div>' +
           "</div>";
         drawQR(job);
 
