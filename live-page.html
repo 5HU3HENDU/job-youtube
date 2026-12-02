@@ -355,13 +355,6 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .apply-hint {
-        font-size: 1.33cqw;
-        font-weight: 500;
-        color: #667085;
-        margin-top: 0.45cqw;
-        line-height: 1.3;
-      }
       .qr-box {
         flex: none;
         display: flex;
@@ -466,7 +459,6 @@
         .badge { font-size: 1.35cqw; padding: 0.38cqw 0.85cqw; }
         .apply-row { padding-top: 0.75cqw; gap: 1.2cqw; }
         .apply-site { font-size: 3.5cqw; }
-        .apply-hint { font-size: 1.2cqw; margin-top: 0.3cqw; }
         .qr-box { padding: 0.4cqw 0.4cqw 0.35cqw; gap: 0.25cqw; }
         .qr-box canvas { width: 9cqw !important; height: 9cqw !important; }
         .qr-error { width: 9cqw; height: 9cqw; }
@@ -722,7 +714,6 @@ Minimum version required to store current data is: `+i+`.
             '<div class="apply-main">' +
               '<div class="apply-label">Apply at</div>' +
               '<div class="apply-site">' + esc(job.site) + "</div>" +
-              '<div class="apply-hint">Scan the QR or type the address — official website only</div>' +
             "</div>" +
             '<div class="qr-box" id="qrBox"><canvas id="qrCanvas" width="420" height="420" aria-label="QR code for ' + esc(job.site) + '"></canvas><div class="qr-error">QR could not be drawn — type the address</div><div class="qr-caption">Scan to apply</div></div>' +
           "</div>";
