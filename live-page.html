@@ -253,6 +253,14 @@
         font-weight: 700;
         line-height: 1.12;
         margin-top: 0.28cqw;
+        /* Never more than 2 lines: a long value (e.g. a 4-line
+           qualification) used to grow the details row past its budget and
+           collide with the pills / apply row below. Clamp with an
+           ellipsis instead — the full text still lives in the data. */
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
       /* Dates stack: the three date facts together in one panel, one below
          another — Date posted, days left, Last Date to Apply */
@@ -309,6 +317,10 @@
         gap: 0.8cqw;
         flex-wrap: wrap;
       }
+      /* The pills row is a direct child of the card (see renderFeatured),
+         not part of the flexible column above it, so it always keeps its
+         own reserved row and can never be overlapped by a long field. */
+      .featured > .badges { flex: none; }
       .badge {
         font-size: 1.45cqw;
         font-weight: 700;
@@ -689,8 +701,7 @@ Minimum version required to store current data is: `+i+`.
                 : "") +
             "</div>" +
           "</div>" +
-          (badges ? '<div class="badges">' + badges + "</div>" : '<div></div>') +
-          "</div>" +
+          (badges ? '<div class="badges">' + badges + "</div>" : "") +
           '<div class="apply-row">' +
             '<div class="apply-main">' +
               '<div class="apply-label">Apply at</div>' +
