@@ -94,13 +94,45 @@
       .brand span { color: #ffb703; }
 
       /* ---- Category chips ---- */
+      /* Single-line chip strip: the current category's chip is pinned at
+         the left, the next two alphabetically follow it, and the rest
+         scroll past in a loop (see renderChips). No wrapping — the strip
+         is one row at every width. */
       .chips {
         display: flex;
+        align-items: center;
         gap: 0.8cqw;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        overflow: hidden;
         margin-top: 1.1cqw;
         padding-bottom: 1.05cqw;
         border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .chips-pinned {
+        display: flex;
+        align-items: center;
+        gap: 0.8cqw;
+        flex: none;
+      }
+      .chips-scroll {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+      }
+      .chips-track {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        animation: chipScroll 32s linear infinite;
+      }
+      /* margin (not gap) between track chips, so the duplicated half is
+         exactly 50% of the track and the loop is seamless */
+      .chips-track .chip { margin-right: 0.8cqw; flex: none; }
+      @keyframes chipScroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
       }
       .chip {
         display: inline-flex;
@@ -116,6 +148,8 @@
         border-radius: 99px;
         cursor: pointer;
         min-height: 0;
+        flex: none;
+        white-space: nowrap;
       }
       .chip:hover { background: rgba(255, 255, 255, 0.1); }
       .chip .dot {
@@ -474,6 +508,7 @@
       @media (prefers-reduced-motion: reduce) {
         .live-dot, .new-badge { animation: none; }
         .featured.swap { animation: none; }
+        .chips-track { animation: none; }
       }
     </style>
   </head>
@@ -719,20 +754,40 @@ Minimum version required to store current data is: `+i+`.
         renderChips();
       }
 
-      /* ================= RENDER: category chips ================= */
+      /* ================= RENDER: category chips =================
+         Single-line strip, alphabetical. The current category's chip is
+         pinned at the left, the next two alphabetically follow it, and
+         the remaining chips scroll past in a loop (duplicated once, so
+         the -50% loop is seamless) and fade in/out at the edges.
+         Rebuilt only when the active category changes, so the scroll
+         never jumps while jobs rotate inside one category. */
       var chipRowEl = document.getElementById("chipRow");
+      var lastChipCat = null;
       function renderChips() {
+        if (!PLAYLIST.length) { chipRowEl.innerHTML = ""; lastChipCat = null; return; }
         var cur = PLAYLIST[idx].cat;
-        var html = "";
-        CATS.forEach(function (c) {
-          if (!(counts[c.id] || 0)) return; /* empty categories are skipped in rotation — no dead chip */
-          html +=
-            '<button class="chip' + (c.id === cur ? " active" : "") + '" style="--cat:' + c.color + '" data-cat="' + c.id + '">' +
+        if (cur === lastChipCat && chipRowEl.children.length) return;
+        lastChipCat = cur;
+        var live = CATS.filter(function (c) { return counts[c.id] || 0; })
+          .slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+        if (!live.length) { chipRowEl.innerHTML = ""; return; }
+        var curPos = 0;
+        live.forEach(function (c, i) { if (c.id === cur) curPos = i; });
+        var pinned = [0, 1, 2].map(function (k) { return live[(curPos + k) % live.length]; });
+        var pinnedIds = {};
+        pinned.forEach(function (c) { pinnedIds[c.id] = true; });
+        var rest = live.filter(function (c) { return !pinnedIds[c.id]; });
+        function chipHtml(c) {
+          return '<button class="chip' + (c.id === cur ? " active" : "") + '" style="--cat:' + c.color + '" data-cat="' + c.id + '">' +
               '<span class="dot"></span>' + esc(c.name) +
               '<span class="count">' + (counts[c.id] || 0) + "</span>" +
             "</button>";
-        });
-        chipRowEl.innerHTML = html;
+        }
+        var pinnedHtml = pinned.map(chipHtml).join("");
+        var restHtml = rest.map(chipHtml).join("");
+        chipRowEl.innerHTML =
+          '<div class="chips-pinned">' + pinnedHtml + "</div>" +
+          (rest.length ? '<div class="chips-scroll"><div class="chips-track">' + restHtml + restHtml + "</div></div>" : "");
       }
       chipRowEl.addEventListener("click", function (e) {
         var btn = e.target.closest("[data-cat]");
