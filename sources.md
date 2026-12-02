@@ -104,6 +104,7 @@ are not sources.)
 | apna | job board | https://apna.co | Job search |
 | Uplers | job board | https://www.uplers.com | Talent opportunities |
 | HiringCafe | job board | https://hiring.cafe | Job search |
+| HNHiring | job board | https://hnhiring.com | Index of Hacker News "Who is Hiring?" posts — tech jobs, mostly remote/US; 60k+ ads since 2018 |
 
 ### Remote work (from schoolofadults.com/career/job-search/)
 
