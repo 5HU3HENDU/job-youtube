@@ -138,7 +138,7 @@ Three buckets:
   for private). Private tiles also show work mode (WFH / Hybrid / Office) +
   salary.
 
-## Screen layout — DECIDED (v7, 2 Dec — the actual broadcast page, nothing else)
+## Screen layout — DECIDED (v8, 2 Dec — the actual broadcast page, nothing else)
 
 The page IS the 16:9 broadcast frame, full-screen. No preview toolbar (Prev /
 Pause / Next), no explainer text below the stage — Shiva: "just show me the
@@ -180,7 +180,11 @@ only from the real feed, shown on the category chips). No job code.
   container query shrinks title/details/badges/apply/QR together at phone
   widths — no overlap, no empty band, no clipping at desktop or phone
   widths. Font stylesheet preloaded so the title doesn't swap fonts on
-  load.
+  load. v8 (Shiva: "Can we make it little larger", 2 Dec): content scaled
+  up ~12% across the board (title 4.8→5.35cqw, APPLY AT 3.8→4.25, QR
+  8.2→9.2cqw, phone sizes proportionally up) so the card fills the frame
+  more; rows keep flex-shrink/min-height:0 so the larger content compresses
+  spacing instead of overflowing.
 
 ## Rotation loop — DECIDED
 
