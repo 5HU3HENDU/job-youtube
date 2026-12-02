@@ -514,11 +514,25 @@ Minimum version required to store current data is: `+i+`.
          used for a category whose JSON file cannot be loaded at all
          (e.g. a preview environment with no file access). */
       var CATS = [
+        { id: "remote",  name: "Remote",       group: "Remote",     color: "#7c3aed" },
         { id: "govt",    name: "Government",   group: "Government", color: "#e86a10" },
         { id: "banking", name: "Banking",      group: "Government", color: "#0e9594" },
         { id: "railway", name: "Railway",      group: "Government", color: "#d92d20" },
         { id: "teaching",name: "Teaching",     group: "Government", color: "#12805c" },
-        { id: "it",      name: "IT & Software",group: "Private",    color: "#2563eb" }
+        { id: "it",      name: "IT & Software",group: "IT & Software", color: "#2563eb" },
+        { id: "analytics", name: "Analytics",  group: "Analytics",  color: "#0891b2" },
+        { id: "marketing", name: "Marketing",  group: "Marketing",  color: "#db2777" },
+        { id: "sales",   name: "Sales",        group: "Sales",      color: "#65a30d" },
+        { id: "finance", name: "Finance & Accounts", group: "Finance & Accounts", color: "#b45309" },
+        { id: "hr",      name: "HR",           group: "HR",         color: "#4f46e5" },
+        { id: "operations", name: "Operations", group: "Operations", color: "#0f766e" },
+        { id: "bpo",     name: "BPO & Customer Support", group: "BPO & Customer Support", color: "#57534e" },
+        { id: "product", name: "Product",      group: "Product",    color: "#c026d3" },
+        { id: "design",  name: "Design / UX",  group: "Design / UX", color: "#e11d48" },
+        { id: "engineering", name: "Engineering", group: "Engineering", color: "#334155" },
+        { id: "healthcare", name: "Healthcare", group: "Healthcare", color: "#dc2626" },
+        { id: "teaching-pvt", name: "Teaching (Private)", group: "Teaching (Private)", color: "#15803d" },
+        { id: "freshers", name: "Freshers & Internships", group: "Freshers & Internships", color: "#f59e0b" }
       ];
       function catById(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return CATS[0]; }
 
@@ -560,9 +574,11 @@ Minimum version required to store current data is: `+i+`.
       ];
 
       /* ================= HELPERS ================= */
-      var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
       function parseD(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
-      function fmtD(d) { return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+      function ordinal(n) { var s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+      function fmtD(d) { return ordinal(d.getDate()) + " " + MONTHS[d.getMonth()] + ", " + d.getFullYear(); }
+      function fmtPosted(d) { var age = daysBetween(d, todayStart()); var rel = age <= 0 ? "today" : age === 1 ? "1 day ago" : age + " days ago"; return fmtD(d) + " (" + rel + ")"; }
       function todayStart() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
       function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
       function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -657,7 +673,11 @@ Minimum version required to store current data is: `+i+`.
         var job = PLAYLIST[idx];
         var cat = catById(job.cat);
         var now = todayStart();
-        var left = daysBetween(now, parseD(job.last));
+        /* Rolling jobs have no last date: the stack shows Date posted only.
+           Jobs with a last date show the full stack (posted / days left /
+           last date). Validity is shown only where it exists. */
+        var hasLast = !!(job.last && String(job.last).trim());
+        var left = hasLast ? daysBetween(now, parseD(job.last)) : 0;
         var leftTxt, leftCls;
         if (left <= 0) { leftTxt = "Last day today"; leftCls = ""; }
         else if (left === 1) { leftTxt = "1 day left"; leftCls = ""; }
@@ -691,9 +711,11 @@ Minimum version required to store current data is: `+i+`.
               '<div class="detail"><div class="d-label">Location</div><div class="d-value">' + esc(job.loc) + "</div></div>" +
             "</div>" +
             '<div class="dates-stack">' +
-              '<div class="dates-row"><span class="dates-label">Date posted</span><span class="dates-value">' + fmtD(parseD(job.posted)) + '</span></div>' +
-              '<div class="dates-row"><span class="dates-left ' + leftCls + '">' + leftTxt + '</span></div>' +
-              '<div class="dates-row"><span class="dates-label">Last date to apply</span><span class="dates-value">' + fmtD(parseD(job.last)) + '</span></div>' +
+              '<div class="dates-row"><span class="dates-label">Date posted</span><span class="dates-value">' + fmtPosted(parseD(job.posted)) + '</span></div>' +
+              (hasLast
+                ? '<div class="dates-row"><span class="dates-left ' + leftCls + '">' + leftTxt + '</span></div>' +
+                  '<div class="dates-row"><span class="dates-label">Last date to apply</span><span class="dates-value">' + fmtD(parseD(job.last)) + '</span></div>'
+                : "") +
             "</div>" +
           "</div>" +
           (badges ? '<div class="badges">' + badges + "</div>" : '<div></div>') +
@@ -721,6 +743,7 @@ Minimum version required to store current data is: `+i+`.
         var cur = PLAYLIST[idx].cat;
         var html = "";
         CATS.forEach(function (c) {
+          if (!(counts[c.id] || 0)) return; /* empty categories are skipped in rotation — no dead chip */
           html +=
             '<button class="chip' + (c.id === cur ? " active" : "") + '" style="--cat:' + c.color + '" data-cat="' + c.id + '">' +
               '<span class="dot"></span>' + esc(c.name) +
@@ -767,7 +790,7 @@ Minimum version required to store current data is: `+i+`.
       }
 
       /* ================= START — load the JSON files, then go live ======
-         All five category files are fetched in parallel; the show starts
+         All category files are fetched in parallel; the show starts
          once every fetch has settled (loaded or fallen back), so the
          playlist, the chip counts and "Job X of Y" all come from the
          fetched data. */

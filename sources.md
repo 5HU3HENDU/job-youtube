@@ -74,6 +74,7 @@ that source to automatic.
 | Zerodha | it | https://zerodha.com/careers | Zerodha careers page; no per-job public URL verified |
 | Flipkart | it | https://flipkartcareers.com | Flipkart careers portal; no per-job public URL verified |
 | Wipro | it | https://careers.wipro.com | Wipro careers portal; no per-job public URL verified |
+| Sanfoundry | it | https://www.sanfoundry.com/jobs | Sanfoundry's own + partner-network openings (Data Scientist, AI-ML, Python, Java, Full Stack, Linux, teachers, freshers); apply via Google Forms |
 
 ## Private jobs (general)
 
@@ -107,6 +108,14 @@ are not sources.)
 | HNHiring | job board | https://hnhiring.com | Index of Hacker News "Who is Hiring?" posts — tech jobs, mostly remote/US; 60k+ ads since 2018 |
 | The Anti Job Board | job board | https://www.theantijobboard.com | Startup jobs, early — pulls new roles daily from YC Work at a Startup, Wellfound and Greenhouse/Ashby/Lever/Workable pages of funded startups |
 | Layoffs & Hires | job board | https://layoffsandhires.com | 793k open jobs at 11,845 companies, read from companies' own career pages and refreshed daily; also a live layoffs tracker. Free search; Google sign-in needed to apply/see every job |
+| MyJobb | job board | https://myjobb.ai/jobs/browse | 84,553 live jobs across 27 Indian cities and 37 roles, refreshed every hour; browse by city and role |
+| Aarivi | job board | https://aarivi.com | Startup job board (engineering, design, data, product, internships) + cold-email to founders, Gmail application tracking, AI resumes; paid plans $5–8/mo |
+| SVS Recruiting | job board | https://svsrecruiting.com/jobs | Boutique recruiting firm's board — engineering roles at startups (Runable, Thine, Cardboard), mostly Bengaluru, with salary ranges |
+| MechCareer | job board | https://www.mechcareer.com | India's first dedicated mechanical engineering job portal — 5,000+ live jobs (production, design, quality, maintenance, CAE, sales) for Diploma/ITI/BE/B.Tech/M.Tech |
+| NumFOCUS Jobs Board | job board | https://jobs.numfocus.org | Niche board for open-source scientific computing roles (NumPy, pandas, Jupyter ecosystem projects); small, fully remote |
+| Anon Friendly | job board | https://anonfriendly.com | Niche board for pseudonymous-friendly jobs — mostly crypto/Web3 companies (Protocol Guild, Flashbots, Fuel Labs, Yearn); remote, blockchain/Rust/frontend roles |
+| Talent.com | job board | https://talent.com | Job search aggregator — 40M+ jobs worldwide, incl. India |
+| Randstad India | job board | https://www.randstad.in/jobs | Global staffing firm's India job board — 1,000+ live roles (permanent + contract) across India |
 
 ### Remote work (from schoolofadults.com/career/job-search/)
 
@@ -114,7 +123,89 @@ are not sources.)
 |---|---|---|---|
 | Remote Rocketship | remote | https://www.remoterocketship.com | Remote job listings |
 | RemoteIndian | remote | https://remoteindian.com | Community for people working remotely from India |
-| Remote | remote | https://remote.com | Remote job listings |
-| Himalayas | remote | https://himalayas.app | Remote job listings |
-| The Muse | remote | https://www.themuse.com | Job listings, including location filters |
+| Himalayas | remote | https://himalayas.app/jobs/countries/india/analyst | Remote Analyst jobs hiring in India |
 | We Work Remotely | remote | https://weworkremotely.com | Remote job search |
+| Remotive | remote | https://remotive.com | 140,000+ fully remote jobs from vetted companies, refreshed hourly; free view shows only a fraction (0.4%) — full access is paid |
+
+## ATS / recruitment software (Indian market)
+
+Employer tools, NOT job sources — these platforms are the software Indian
+companies hire through; they don't list open roles themselves. Recorded
+here because a company's ATS usually powers its careers page, which IS a
+source. Do not pull jobs from these homepages.
+
+### Finding jobs on an ATS — Google search method
+
+An ATS lists no jobs itself. To find companies hiring through it, search
+Google once per platform:
+
+`hiring site:<ats-domain> after:<date>`
+
+- `after:` is always **today minus 7 days** (e.g. on 2 Dec 2026,
+  `after:2026-11-25`) — this keeps results inside the channel's 7-day
+  freshness window.
+- Each result is a company's careers page powered by that ATS. Open it,
+  take the roles actually open, and trace each role to the employer's
+  exact application page — the card's apply URL is that page, never the
+  ATS homepage and never a search-results page.
+- The search itself finds the companies; the ATS table below is the list
+  of domains to run it against.
+- **Tested 2 Dec on Darwinbox — WORKS from an India IP, FAILS from the
+  cloud browser (US IP):** the cloud browser returned zero darwinbox.in
+  results both with and without `after:` (Google ignored the `site:`
+  restriction and served Indeed/ZipRecruiter instead). The SAME search
+  on Shiva's phone (India) worked — first result was Avaada's Darwinbox
+  page, https://myavaada.darwinbox.in. Pattern: one subdomain per
+  company (`<company>.darwinbox.in`). **Run these searches from an
+  India IP / phone, not the cloud browser.** Note Google personalises
+  the results, so they vary by device/location.
+- **Brave Search works from the VM (2 Dec):** `hiring site:darwinbox.in`
+  on Brave returned 18 real company careers pages (Zydus Group, Ashok
+  Leyland, Emcure, smallcase, CleverTap, Licious, LatentView, Mahindra
+  Logistics, CarDekho, Harbinger, Rebit, Clix, HOH/HFS, GU HRMS, MyHR,
+  dbox, + Avaada from the phone run). Brave honours `site:` — use Brave
+  for these searches from the VM. DuckDuckGo threw a bot challenge;
+  Bing is policy-blocked for fetching; Google fails from the US IP.
+  **Keyword matters per ATS:** `hiring site:keka.com` on Brave returned
+  only Keka's own blog/marketing pages, but `career site:keka.com`
+  surfaced 6 real company careers pages (Enpro, Fynd, OurBus, Amantya,
+  Teachmint, Algoworks — all `<company>.keka.com/careers`). Test
+  `hiring` / `career` / `careers` / `jobs` per ATS and keep whichever
+  surfaces company subdomains; filter out the ATS's own pages from the
+  results. **Brave rate-limits rapid repeat searches** (429 on the
+  Freshteam query right after two others) — space the searches out, one
+  ATS at a time, don't batch them.
+
+| Platform | URL | Notes |
+|---|---|---|
+| Freshteam (Freshworks) | https://freshteam.com | HR software suite with a strong ATS component, widely used in India |
+| Greytip HR | https://greytip.in | HR and payroll software with recruitment management modules |
+| PeopleStrong | https://peoplestrong.com | Leading Indian HR tech company, end-to-end HR platform incl. ATS |
+| Keka | https://keka.com | Integrated HR and payroll software with a robust ATS; popular with Indian SMEs and startups |
+| Adrenalin | https://adrenalin.in | Complete HR software suite incl. recruitment management, designed for India |
+| HRMantra | https://hrmantra.com | Established Indian HR software provider with an ATS module |
+| sumHR | https://sumhr.com | HR software for Indian SMEs, incl. applicant tracking and onboarding |
+| Saral PayPack | https://saral.co.in/paypack | Primarily payroll; payroll tools often integrate or offer basic recruitment features |
+| Darwinbox | https://darwinbox.com | Prominent HR tech platform in India and Southeast Asia, advanced ATS and talent management |
+| Zimyo | https://zimyo.com | Emerging Indian HR and payroll software; recruitment, onboarding, performance |
+| HROne | https://hrone.co.in | All-in-one HR software for the Indian context, incl. applicant tracking |
+| Marg ERP 9 | https://margcompusoft.com | Primarily ERP; some versions/modules include basic HR and recruitment features |
+| factoHR | https://factohr.com | HR and payroll software incl. recruitment and onboarding modules |
+| Pocket HRMS | https://pockethrms.com | HR software with applicant tracking, onboarding and payroll for India |
+| HRAPP | https://hrapp.in | Cloud-based HR software: recruitment, onboarding, payroll, performance |
+| RazorpayX Payroll | https://razorpay.com/x/payroll/ | Payroll solution that streamlines hiring and onboarding, often integrates with ATS |
+| TeamLease HR Tech | https://teamleasehrtech.com | Part of the TeamLease ecosystem; technology solutions for recruitment and HR |
+| TCS iON Talent Acquisition | https://www.tcsion.com | TCS solution focused on talent acquisition for enterprises |
+| PeopleWorks | https://peopleworks.in | HR and payroll software provider in India offering recruitment management |
+| Jobsoid | https://jobsoid.com | Dedicated ATS used by companies globally incl. India |
+| Zoho Recruit | https://zohorecruit.in | Zoho's ATS — recruitment software for staffing agencies and corporate HR, widely used in India |
+
+## Discarded sources
+
+Checked and dropped — kept here so they don't get re-added by mistake.
+
+| Source | URL | Why discarded |
+|---|---|---|
+| Remote.com/jobs | https://remote.com/jobs | Closed (found 2 Dec 2026) — "Remote Jobs has closed. You can no longer search or apply for jobs." Logins only until 31 Dec 2026 for data download. |
+| The Muse | https://www.themuse.com | US-only listings (Capital One, Bank of America, Zillow…), no India coverage evident (found 2 Dec 2026). |
+| Jerry Varghese International | https://www.jerryvarghese.com | Gulf-only recruitment — jobs in the Middle East, not India domestic (found 2 Dec 2026). |
