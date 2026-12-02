@@ -1,6 +1,6 @@
 # Job Sources
 
-Every place the Jobs Live channel pulls openings from. One line per source:
+Every place the Jobs for Adults channel pulls openings from. One line per source:
 the organisation, the category it feeds, and the exact official page where
 a viewer applies. The updater checks these sources and rewrites
 `jobs/<slug>.json`; the page displays whatever the json says.
@@ -82,3 +82,36 @@ Adzuna) and company career pages directly. JSearch free tier is only 200
 requests/month — the Pro plan ($25/month for 10,000 requests) is the
 realistic cost. Adzuna's free key needs a written agreement for commercial
 use after the 14-day trial. Refresh every 15–30 minutes.
+
+### Job boards (from schoolofadults.com/career/job-search/)
+
+Job boards are discovery sources only — a role found here is traced to the
+employer's own application page, and the card's apply URL is that exact
+page, never the board listing. (The three professional communities on the
+same SoA page — Peerlist, Grapevine, Fishbowl — are not job listings and
+are not sources.)
+
+| Portal | Type | URL | Notes |
+|---|---|---|---|
+| Built In | job board | https://builtin.com | Tech and startup jobs |
+| Instahyre | job board | https://www.instahyre.com | Job search in India |
+| Cutshort | job board | https://cutshort.io | Professional job discovery |
+| Work at a Startup | job board | https://www.workatastartup.com | Jobs at Y Combinator companies |
+| Wellfound | job board | https://wellfound.com | Startup jobs |
+| Unstop | job board | https://unstop.com | Job portal |
+| Talent500 | job board | https://talent500.co | Job-seeker destination |
+| AmbitionBox | job board | https://www.ambitionbox.com | Job listings |
+| apna | job board | https://apna.co | Job search |
+| Uplers | job board | https://www.uplers.com | Talent opportunities |
+| HiringCafe | job board | https://hiring.cafe | Job search |
+
+### Remote work (from schoolofadults.com/career/job-search/)
+
+| Portal | Type | URL | Notes |
+|---|---|---|---|
+| Remote Rocketship | remote | https://www.remoterocketship.com | Remote job listings |
+| RemoteIndian | remote | https://remoteindian.com | Community for people working remotely from India |
+| Remote | remote | https://remote.com | Remote job listings |
+| Himalayas | remote | https://himalayas.app | Remote job listings |
+| The Muse | remote | https://www.themuse.com | Job listings, including location filters |
+| We Work Remotely | remote | https://weworkremotely.com | Remote job search |
