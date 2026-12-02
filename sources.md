@@ -176,6 +176,67 @@ Google once per platform:
   Freshteam query right after two others) — space the searches out, one
   ATS at a time, don't batch them.
 
+### ATS sweep results (2 Dec 2026, Brave, first page only)
+
+All 21 platforms tested, keywords in order `career` → `hiring` →
+`careers` → `jobs`, 35–40s gaps, two bot checks cleared with one Verify
+click each, no 429 hit. **8 platforms work, 13 fail. 62 companies found
+in total.** Companies below are the careers pages to pull jobs from —
+each role traced to the employer's exact apply page.
+
+- **Darwinbox — `hiring` — 19 companies:** Zydus Group, Ashok Leyland,
+  Emcure, smallcase, CleverTap, Licious, LatentView, Mahindra Logistics,
+  CarDekho, Harbinger Group, Rebit, Clix Group, HOH/HFS, GU HRMS, MyHR,
+  Darwinbox Digital Solutions (dbox), Avaada (https://myavaada.darwinbox.in).
+  Pattern: one subdomain per company (`<company>.darwinbox.in`).
+- **Keka — `career` — 6 companies:** Enpro, Fynd, OurBus, Amantya,
+  Teachmint, Algoworks — all `<company>.keka.com/careers`.
+- **Freshteam — `career` — 10 companies:** MavensWood
+  (mavenswood.freshteam.com/jobs), Scrut Automation
+  (scrut.freshteam.com/jobs), Fulfil (fulfil-talent.freshteam.com/jobs),
+  Dextra Group (dextragroup.freshteam.com/jobs), Sequoia
+  (sequoiaat.freshteam.com/jobs), Everstage (everstage.freshteam.com/jobs),
+  Rever (reverscore.freshteam.com/jobs), Thinking Machines
+  (thinkingmachines.freshteam.com/jobs), Playbook
+  (callplaybook.freshteam.com/jobs), Navi (navi.freshteam.com/jobs).
+- **PeopleStrong — `career` — 10 companies:** Simplilearn
+  (simplilearncareers.peoplestrong.com), Riya Travel
+  (riyatravelcareers.peoplestrong.com), Spectra
+  (careers-spectra.peoplestrong.com), Landmark Group India
+  (careers-landmarkgroupindia.peoplestrong.com), FSS
+  (fsscareers.peoplestrong.com), Adecco (adeccocareers.peoplestrong.com),
+  Jindal (jindal-career.peoplestrong.com), DS Group
+  (dscareers.peoplestrong.com), Max Life (maxlifecareers.peoplestrong.com),
+  PhonePe (careerphonepe.peoplestrong.com).
+- **Jobsoid — `career` — 6 companies:** Lux Management Group
+  (luxmanagementgroup.jobsoid.com), Hamad M. Al Rugaib & Sons
+  (alrugaib.jobsoid.com), Ignite Life Now (ignite-life.jobsoid.com),
+  1st Commercial Realty Group (1st-commercial.jobsoid.com), FOTC
+  (fotc.jobsoid.com), HireDNA (hiredna.jobsoid.com).
+- **Zoho Recruit — `career` — 9 companies:** Encalm
+  (encalm.zohorecruit.in/jobs/Careers), The Closing Gap
+  (theclosinggap.zohorecruit.in/jobs/careers), Sportskeeda
+  (sportskeeda.zohorecruit.in/jobs/Careers), Forsys
+  (forsysinc.zohorecruit.in/jobs/Non-India-Careers), NoblQ
+  (noblq.zohorecruit.in/jobs/careers), Secninjaz
+  (secninjaz.zohorecruit.in/jobs/Careers), Arting Digital
+  (artingdigital.zohorecruit.in/jobs/Careers), Tazapay
+  (tazapay.zohorecruit.in/jobs/Careers), Alternative Path
+  (alternative-path.zohorecruit.in/jobs/Careers).
+- **HRMantra — `jobs` — 1 company, weak:** Podar Global
+  (hrmantra.com/PodarGlobal/recruiting/201/submitresume) — a customer
+  page on the platform's own path, not a company subdomain.
+- **TCS iON — `hiring` — 1 listing, weak:** Hashtechy Technologies,
+  React JS Developer
+  (tcsion.com/jobs/HASHTECHY-TECHNOLOGIES-PRIVATE-LIMITED/React-JS-Developer-4355)
+  — a single job posting on the platform's /jobs/ path, not a careers page.
+- **Failed all four keywords (13):** Greytip, Adrenalin, sumHR, Saral
+  (no results at all), Zimyo, HROne (domain parked on a GoDaddy lander),
+  Marg ERP, factoHR, Pocket HRMS (only the platform's own generic Career
+  Portal template, no customer named), HRAPP, RazorpayX Payroll (only
+  Razorpay's own careers pages), TeamLease HR Tech, PeopleWorks.
+  Re-test only if a new keyword idea or a later Brave page is worth trying.
+
 | Platform | URL | Notes |
 |---|---|---|
 | Freshteam (Freshworks) | https://freshteam.com | HR software suite with a strong ATS component, widely used in India |
