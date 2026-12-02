@@ -138,7 +138,7 @@ Three buckets:
   for private). Private tiles also show work mode (WFH / Hybrid / Office) +
   salary.
 
-## Screen layout — DECIDED (v8, 2 Dec — the actual broadcast page, nothing else)
+## Screen layout — DECIDED (v9, 2 Dec — the actual broadcast page, nothing else)
 
 The page IS the 16:9 broadcast frame, full-screen. No preview toolbar (Prev /
 Pause / Next), no explainer text below the stage — Shiva: "just show me the
@@ -184,7 +184,17 @@ only from the real feed, shown on the category chips). No job code.
   up ~12% across the board (title 4.8→5.35cqw, APPLY AT 3.8→4.25, QR
   8.2→9.2cqw, phone sizes proportionally up) so the card fills the frame
   more; rows keep flex-shrink/min-height:0 so the larger content compresses
-  spacing instead of overflowing.
+  spacing instead of overflowing. v9 (Shiva, 2 Dec 12:13–12:15): dates
+  stack — Date posted / days left / Last Date to Apply, one below another
+  in that order, as one dedicated stack replacing the scattered date bits;
+  QR bigger (11cqw desktop, still clearly bigger than the old 9.2) and a
+  proper layout element with its own space; QR encodes each job's EXACT
+  opening URL (verified live: ssc.gov.in/home/apply, upsconline.nic.in;
+  Railway/TCS fall back to their site domains — their exact pages couldn't
+  be verified, no URL invented). First v9 build overflowed on desktop
+  (third stack row cut in half, QR spilling past the card bottom) — fixed
+  by trimming title/details/padding/gaps (~4.5cqw recovered vs ~3.7cqw
+  overflow); mobile was already fine and untouched.
 
 ## Rotation loop — DECIDED
 

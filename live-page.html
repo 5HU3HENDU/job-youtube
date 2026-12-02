@@ -144,7 +144,7 @@
       .main {
         flex: 1;
         min-height: 0;
-        padding: 1.3cqw 0 1.1cqw;
+        padding: 1.15cqw 0 1.05cqw;
         display: flex;
       }
       .featured {
@@ -153,7 +153,7 @@
         background: #ffffff;
         color: #101828;
         border-radius: 1cqw;
-        padding: 1.4cqw 2cqw 1.2cqw;
+        padding: 1.15cqw 2cqw 1cqw;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -205,35 +205,30 @@
         border-radius: 0.45cqw;
         animation: pulse 1.6s ease-in-out infinite;
       }
-      .posted-line {
-        font-size: 1.4cqw;
-        color: #667085;
-        font-weight: 600;
-        align-self: center;
-      }
       .post-title {
         font-family: "Barlow Condensed", sans-serif;
         font-weight: 700;
-        font-size: 5.35cqw;
+        font-size: 4.9cqw;
         line-height: 0.98;
         text-transform: uppercase;
         letter-spacing: 0.005em;
-        margin: 0.4cqw 0 0;
+        margin: 0.3cqw 0 0;
       }
       .org-line {
-        font-size: 2.15cqw;
+        font-size: 2.05cqw;
         font-weight: 600;
         color: #344054;
         margin-top: 0.2cqw;
         line-height: 1.2;
       }
-      /* Details band: one row of three facts + highlighted deadline panel — sized to fit
+      /* Details band: one row of three facts + the dates stack (Date posted /
+         days left / Last Date to Apply, one below another) — sized to fit
          inside the frame so it never spills into the apply row below */
       .details {
         display: flex;
         gap: 1.6cqw;
         border-top: 2px solid #eaecf0;
-        padding-top: 1.15cqw;
+        padding-top: 0.9cqw;
         min-height: 0;
         flex-shrink: 1;
       }
@@ -254,12 +249,14 @@
         color: #98a2b3;
       }
       .detail .d-value {
-        font-size: 2.5cqw;
+        font-size: 2.35cqw;
         font-weight: 700;
         line-height: 1.12;
         margin-top: 0.3cqw;
       }
-      .deadline-panel {
+      /* Dates stack: the three date facts together in one panel, one below
+         another — Date posted, days left, Last Date to Apply */
+      .dates-stack {
         flex: 1;
         min-height: 0;
         min-width: 0;
@@ -267,32 +264,46 @@
         background: #fef3f2;
         border: 1.5px solid #fecdca;
         border-radius: 0.8cqw;
-        padding: 1.1cqw 1.4cqw;
+        padding: 0.62cqw 1.25cqw;
         display: flex;
         flex-direction: column;
         justify-content: center;
+        gap: 0.36cqw;
       }
-      .deadline-panel .d-label {
-        font-size: 1.28cqw;
+      .dates-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1cqw;
+        min-width: 0;
+      }
+      .dates-row + .dates-row {
+        border-top: 1px solid #fecdca;
+        padding-top: 0.36cqw;
+      }
+      .dates-label {
+        font-size: 1.22cqw;
         font-weight: 800;
-        letter-spacing: 0.13em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
         color: #b42318;
+        white-space: nowrap;
       }
-      .deadline-panel .d-value {
-        font-size: 2.9cqw;
+      .dates-value {
+        font-size: 1.8cqw;
         font-weight: 800;
         line-height: 1.1;
-        color: #b42318;
-        margin-top: 0.3cqw;
+        color: #7a271a;
+        white-space: nowrap;
       }
-      .deadline-panel .d-sub {
-        font-size: 1.55cqw;
-        font-weight: 700;
+      .dates-left {
+        font-size: 2.3cqw;
+        font-weight: 800;
+        line-height: 1.05;
         color: #d92d20;
-        margin-top: 0.4cqw;
+        white-space: nowrap;
       }
-      .deadline-panel .d-sub.ok { color: #027a48; }
+      .dates-left.ok { color: #027a48; }
       .badges {
         display: flex;
         align-items: center;
@@ -303,9 +314,9 @@
         flex-shrink: 1;
       }
       .badge {
-        font-size: 1.48cqw;
+        font-size: 1.42cqw;
         font-weight: 700;
-        padding: 0.55cqw 1.05cqw;
+        padding: 0.48cqw 1.05cqw;
         border-radius: 99px;
         background: #eef4ff;
         color: #175cd3;
@@ -317,7 +328,7 @@
       /* ---- Apply row: big APPLY AT line + live QR (node-qrcode) ---- */
       .apply-row {
         border-top: 2px solid #eaecf0;
-        padding-top: 1.2cqw;
+        padding-top: 1cqw;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -335,7 +346,7 @@
         color: #98a2b3;
       }
       .apply-site {
-        font-size: 4.25cqw;
+        font-size: 3.95cqw;
         font-weight: 800;
         line-height: 1.05;
         color: #101828;
@@ -364,15 +375,15 @@
         line-height: 0;
       }
       .qr-box canvas {
-        width: 9.2cqw !important;
-        height: 9.2cqw !important;
+        width: 11cqw !important;
+        height: 11cqw !important;
         display: block;
         image-rendering: pixelated;
       }
       .qr-error {
         display: none;
-        width: 9.2cqw;
-        height: 9.2cqw;
+        width: 11cqw;
+        height: 11cqw;
         align-items: center;
         justify-content: center;
         text-align: center;
@@ -448,16 +459,17 @@
         .org-line { font-size: 1.9cqw; margin-top: 0.1cqw; }
         .details { padding-top: 0.75cqw; gap: 1.2cqw; }
         .detail .d-value { font-size: 2.15cqw; margin-top: 0.2cqw; }
-        .deadline-panel { padding: 0.65cqw 1cqw; }
-        .deadline-panel .d-value { font-size: 2.4cqw; margin-top: 0.2cqw; }
-        .deadline-panel .d-sub { font-size: 1.35cqw; margin-top: 0.25cqw; }
+        .dates-stack { padding: 0.55cqw 0.95cqw; gap: 0.35cqw; }
+        .dates-row + .dates-row { padding-top: 0.35cqw; }
+        .dates-value { font-size: 1.7cqw; }
+        .dates-left { font-size: 2.1cqw; }
         .badge { font-size: 1.35cqw; padding: 0.38cqw 0.85cqw; }
         .apply-row { padding-top: 0.75cqw; gap: 1.2cqw; }
         .apply-site { font-size: 3.5cqw; }
         .apply-hint { font-size: 1.2cqw; margin-top: 0.3cqw; }
         .qr-box { padding: 0.4cqw 0.4cqw 0.35cqw; gap: 0.25cqw; }
-        .qr-box canvas { width: 6.6cqw !important; height: 6.6cqw !important; }
-        .qr-error { width: 6.6cqw; height: 6.6cqw; }
+        .qr-box canvas { width: 9cqw !important; height: 9cqw !important; }
+        .qr-error { width: 9cqw; height: 9cqw; }
         .qr-caption { font-size: 1.05cqw; }
         .stage-foot { padding-bottom: 0.55cqw; }
       }
@@ -520,10 +532,10 @@ Minimum version required to store current data is: `+i+`.
       /* posted / last are ISO dates; last date is the hard cut-off, window is 7 days */
       var JOBS = [
         /* ---- Government ---- */
-        { cat: "govt", post: "SSC CGL 2026 — Combined Graduate Level", org: "Staff Selection Commission", vacancies: "14,582 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "ssc.gov.in", exp: "Freshers welcome" },
-        { cat: "govt", post: "SSC GD Constable 2027", org: "Staff Selection Commission · CAPF / SSF / Rifleman", vacancies: "25,487 posts", qual: "10th pass", loc: "All India", posted: "2026-11-30", last: "2026-12-31", site: "ssc.gov.in", exp: "Freshers welcome" },
+        { cat: "govt", post: "SSC CGL 2026 — Combined Graduate Level", org: "Staff Selection Commission", vacancies: "14,582 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "ssc.gov.in", url: "https://ssc.gov.in/home/apply", exp: "Freshers welcome" },
+        { cat: "govt", post: "SSC GD Constable 2027", org: "Staff Selection Commission · CAPF / SSF / Rifleman", vacancies: "25,487 posts", qual: "10th pass", loc: "All India", posted: "2026-11-30", last: "2026-12-31", site: "ssc.gov.in", url: "https://ssc.gov.in/home/apply", exp: "Freshers welcome" },
         { cat: "govt", post: "UPPSC PCS 2026 — Provincial Civil Services", org: "Uttar Pradesh Public Service Commission", vacancies: "210 posts", qual: "Graduate", loc: "Uttar Pradesh", posted: "2026-11-29", last: "2027-01-02", site: "uppsc.up.nic.in", exp: "Freshers welcome" },
-        { cat: "govt", post: "UPSC Civil Services (Prelims) 2027", org: "Union Public Service Commission · IAS / IPS / IFS", vacancies: "1,056 posts", qual: "Graduate", loc: "All India", posted: "2026-11-28", last: "2026-12-22", site: "upsc.gov.in", exp: "Freshers welcome" },
+        { cat: "govt", post: "UPSC Civil Services (Prelims) 2027", org: "Union Public Service Commission · IAS / IPS / IFS", vacancies: "1,056 posts", qual: "Graduate", loc: "All India", posted: "2026-11-28", last: "2026-12-22", site: "upsc.gov.in", url: "https://upsconline.nic.in", exp: "Freshers welcome" },
         { cat: "govt", post: "India Post GDS — Gramin Dak Sevak", org: "Department of Posts", vacancies: "21,413 posts", qual: "10th pass", loc: "All India", posted: "2026-11-26", last: "2026-12-03", site: "indiapostgdsonline.gov.in", exp: "Freshers welcome" },
 
         /* ---- Banking ---- */
@@ -581,7 +593,10 @@ Minimum version required to store current data is: `+i+`.
       function isNew(job) { return daysBetween(parseD(job.posted), todayStart()) <= 1; }
 
       /* Plain QR generated on the fly with node-qrcode — the library is inlined
-         into this file (no CDN), and a failed draw is surfaced, never swallowed */
+         into this file (no CDN), and a failed draw is surfaced, never swallowed.
+         The QR encodes the job's exact opening URL (job.url) when the data has
+         one, so a scan lands on that opening itself — not the generic careers
+         page. The APPLY AT line keeps showing the short, typable site domain. */
       function drawQR(job) {
         var canvas = document.getElementById("qrCanvas");
         var box = document.getElementById("qrBox");
@@ -595,7 +610,7 @@ Minimum version required to store current data is: `+i+`.
           }
         }
         if (typeof QRCode === "undefined" || !QRCode.toCanvas) { fail("QRCode library missing"); return; }
-        var url = String(job.site || "").trim();
+        var url = String(job.url || job.site || "").trim();
         if (!/^https?:\/\//i.test(url)) url = "https://" + url;
         try {
           QRCode.toCanvas(canvas, url, {
@@ -616,8 +631,8 @@ Minimum version required to store current data is: `+i+`.
         var left = daysBetween(now, parseD(job.last));
         var leftTxt, leftCls;
         if (left <= 0) { leftTxt = "Last day today"; leftCls = ""; }
-        else if (left === 1) { leftTxt = "Closing tomorrow"; leftCls = ""; }
-        else { leftTxt = left + " days left to apply"; leftCls = left > 10 ? "ok" : ""; }
+        else if (left === 1) { leftTxt = "1 day left"; leftCls = ""; }
+        else { leftTxt = left + " days left"; leftCls = left > 10 ? "ok" : ""; }
 
         /* position inside its category */
         var inCat = PLAYLIST.filter(function (j) { return j.cat === job.cat; });
@@ -637,7 +652,6 @@ Minimum version required to store current data is: `+i+`.
           '<div class="feat-head">' +
             '<span class="cat-band">' + esc(cat.group === cat.name ? cat.name : cat.group + " · " + cat.name) + "</span>" +
             (isNew(job) ? '<span class="new-badge">NEW</span>' : "") +
-            '<span class="posted-line">Posted ' + fmtD(parseD(job.posted)) + "</span>" +
           "</div>" +
           '<h1 class="post-title">' + esc(job.post) + "</h1>" +
           '<div class="org-line">' + esc(job.org) + "</div>" +
@@ -647,7 +661,11 @@ Minimum version required to store current data is: `+i+`.
               '<div class="detail"><div class="d-label">Qualification</div><div class="d-value">' + esc(job.qual) + "</div></div>" +
               '<div class="detail"><div class="d-label">Location</div><div class="d-value">' + esc(job.loc) + "</div></div>" +
             "</div>" +
-            '<div class="deadline-panel"><div class="d-label">Last date to apply</div><div class="d-value">' + fmtD(parseD(job.last)) + '</div><div class="d-sub ' + leftCls + '">' + leftTxt + "</div></div>" +
+            '<div class="dates-stack">' +
+              '<div class="dates-row"><span class="dates-label">Date posted</span><span class="dates-value">' + fmtD(parseD(job.posted)) + '</span></div>' +
+              '<div class="dates-row"><span class="dates-left ' + leftCls + '">' + leftTxt + '</span></div>' +
+              '<div class="dates-row"><span class="dates-label">Last date to apply</span><span class="dates-value">' + fmtD(parseD(job.last)) + '</span></div>' +
+            "</div>" +
           "</div>" +
           (badges ? '<div class="badges">' + badges + "</div>" : '<div></div>') +
           "</div>" +
