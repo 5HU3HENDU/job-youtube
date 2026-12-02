@@ -106,6 +106,7 @@ are not sources.)
 | HiringCafe | job board | https://hiring.cafe | Job search |
 | HNHiring | job board | https://hnhiring.com | Index of Hacker News "Who is Hiring?" posts — tech jobs, mostly remote/US; 60k+ ads since 2018 |
 | The Anti Job Board | job board | https://www.theantijobboard.com | Startup jobs, early — pulls new roles daily from YC Work at a Startup, Wellfound and Greenhouse/Ashby/Lever/Workable pages of funded startups |
+| Layoffs & Hires | job board | https://layoffsandhires.com | 793k open jobs at 11,845 companies, read from companies' own career pages and refreshed daily; also a live layoffs tracker. Free search; Google sign-in needed to apply/see every job |
 
 ### Remote work (from schoolofadults.com/career/job-search/)
 
