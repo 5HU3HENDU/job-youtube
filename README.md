@@ -138,6 +138,32 @@ Three buckets:
   for private). Private tiles also show work mode (WFH / Hybrid / Office) +
   salary.
 
+## Data architecture — DECIDED 2 Dec (Shiva's idea)
+
+The page no longer carries the jobs inside its own code. Three layers:
+
+- **`sources.md`** — every job source: organisation, category, exact
+  official application URL. The updater checks these.
+- **`categories.md`** — the five categories, each with its cutoff (how far
+  back a job still counts as fresh) and refresh time (how often the
+  category gets re-checked).
+- **`jobs/<slug>.json`** — one file per category (govt, banking, railway,
+  teaching, it), each a JSON array of the live listings. The page fetches
+  these on every load with a cache-buster (`?t=<timestamp>`) so it always
+  uses the latest copy. If a category's file can't load, only that category
+  falls back to the page's embedded copy.
+- **Updating:** automatic if there's a way, otherwise Muse by hand. No
+  reliable automatic route exists for these sources (JS-heavy portals, no
+  public APIs, several block automated fetching), so updates are by hand on
+  the refresh schedule in `categories.md`.
+- **Wording rule (Shiva):** what the card says must match the page the URL
+  leads to — title, organisation and vacancy count come straight from the
+  official source, never paraphrased or invented.
+- **Why:** the sample data baked into the page went stale — an all-links
+  check on 2 Dec found 11 of 14 sample jobs already closed or not existing,
+  vacancy counts wrong on 7, titles wrong on 3. The json layer means a
+  closed job drops out at the next update instead of sitting on screen.
+
 ## Screen layout — DECIDED (v9, 2 Dec — the actual broadcast page, nothing else)
 
 The page IS the 16:9 broadcast frame, full-screen. No preview toolbar (Prev /
@@ -189,9 +215,17 @@ only from the real feed, shown on the category chips). No job code.
   in that order, as one dedicated stack replacing the scattered date bits;
   QR bigger (11cqw desktop, still clearly bigger than the old 9.2) and a
   proper layout element with its own space; QR encodes each job's EXACT
-  opening URL (verified live: ssc.gov.in/home/apply, upsconline.nic.in;
-  Railway/TCS fall back to their site domains — their exact pages couldn't
-  be verified, no URL invented). First v9 build overflowed on desktop
+  opening URL (verified live: ssc.gov.in/home/apply, upsconline.nic.in).
+  2 Dec 12:33: Shiva scanned the TCS job and it still landed on
+  tcs.com/careers — the TCS job had no url field, so its QR fell back to
+  the domain. Fixed the same day (6 jobs, verified in source): TCS →
+  nextstep.tcs.com (TCS NextStep fresher portal), RRB ×4 →
+  rrbapply.gov.in (unified RRB portal), SBI Clerk →
+  sbi.co.in/web/careers. All-links check the same day: only 3 more exact
+  URLs exist (GDS → indiapost.gov.in/gdsonlineengagement, UPTET →
+  uptet.upessc.org, DSSSB → dsssbonline.nic.in); the other 11 sites ARE
+  their application portals. The phone scan is the real test for the
+  fixed URLs. First v9 build overflowed on desktop
   (third stack row cut in half, QR spilling past the card bottom) — fixed
   by trimming title/details/padding/gaps (~4.5cqw recovered vs ~3.7cqw
   overflow); mobile was already fine and untouched.
@@ -219,6 +253,13 @@ category, loop back to the first — continuous.
   applies, regardless of window).
 - Why 7 days not 3: Railway and Teaching can go 3 days without a new
   notification — a 3-day window would leave categories empty.
+- **OPEN (Shiva's call, 2 Dec):** with real data, only 6 of 21 verified open
+  jobs were posted within 7 days — govt/banking/teaching notifications run
+  3–4 weeks by design, so a 7-day hard drop keeps the page thin. Question:
+  hard drop, or freshness-only (last date is the hard rule, cutoff drives
+  newest-first ordering + NEW badge)? Also open: rolling IT jobs have no
+  last date — the dates stack shows "Rolling — apply anytime" or hides the
+  days-left line.
 
 ## Money (estimates — 2 Dec 2026)
 

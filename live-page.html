@@ -519,7 +519,16 @@ Minimum version required to store current data is: `+i+`.
 `;return typeof r=="function"&&r(null,h),h}});var Re=g(O=>{var Nn=_t(),St=Te(),be=Ne(),Mn=Pe();function Pt(n,t,e,r,o){let i=[].slice.call(arguments,1),s=i.length,u=typeof i[s-1]=="function";if(!u&&!Nn())throw new Error("Callback required as last argument");if(u){if(s<2)throw new Error("Too few arguments provided");s===2?(o=e,e=t,t=r=void 0):s===3&&(t.getContext&&typeof o>"u"?(o=r,r=void 0):(o=r,r=e,e=t,t=void 0))}else{if(s<1)throw new Error("Too few arguments provided");return s===1?(e=t,t=r=void 0):s===2&&!t.getContext&&(r=e,e=t,t=void 0),new Promise(function(c,l){try{let a=St.create(e,r);c(n(a,t,r))}catch(a){l(a)}})}try{let c=St.create(e,r);o(null,n(c,t,r))}catch(c){o(c)}}O.create=St.create;O.toCanvas=Pt.bind(null,be.render);O.toDataURL=Pt.bind(null,be.renderToDataURL);O.toString=Pt.bind(null,function(n,t,e){return Mn.render(n,e)})});var Sn=g((rr,Le)=>{Le.exports=Re()});return Sn();})();
     </script>
     <script>
-      /* ================= DATA (sample feed) ================= */
+      /* ================= DATA =================
+         The live data lives OUTSIDE this page, in one JSON file per
+         category: jobs/govt.json, jobs/banking.json, jobs/railway.json,
+         jobs/teaching.json, jobs/it.json (same directory as the page).
+         On every load the page fetches those files — cache-busted, see
+         loadCategoryJobs below — and renders whatever they contain, so
+         updating a JSON file updates the broadcast with no page edit.
+         The EMBEDDED_JOBS list further down is only a preview fallback,
+         used for a category whose JSON file cannot be loaded at all
+         (e.g. a preview environment with no file access). */
       var CATS = [
         { id: "govt",    name: "Government",   group: "Government", color: "#e86a10" },
         { id: "banking", name: "Banking",      group: "Government", color: "#0e9594" },
@@ -529,8 +538,9 @@ Minimum version required to store current data is: `+i+`.
       ];
       function catById(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return CATS[0]; }
 
-      /* posted / last are ISO dates; last date is the hard cut-off, window is 7 days */
-      var JOBS = [
+      /* Preview fallback only — the live page renders jobs/*.json instead.
+         posted / last are ISO dates; last date is the hard cut-off, window is 7 days */
+      var EMBEDDED_JOBS = [
         /* ---- Government ---- */
         { cat: "govt", post: "SSC CGL 2026 — Combined Graduate Level", org: "Staff Selection Commission", vacancies: "14,582 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "ssc.gov.in", url: "https://ssc.gov.in/home/apply", exp: "Freshers welcome" },
         { cat: "govt", post: "SSC GD Constable 2027", org: "Staff Selection Commission · CAPF / SSF / Rifleman", vacancies: "25,487 posts", qual: "10th pass", loc: "All India", posted: "2026-11-30", last: "2026-12-31", site: "ssc.gov.in", url: "https://ssc.gov.in/home/apply", exp: "Freshers welcome" },
@@ -540,15 +550,15 @@ Minimum version required to store current data is: `+i+`.
 
         /* ---- Banking ---- */
         { cat: "banking", post: "IBPS PO XV — Probationary Officers", org: "Institute of Banking Personnel Selection", vacancies: "5,208 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-21", site: "ibps.in", exp: "Freshers welcome" },
-        { cat: "banking", post: "SBI Clerk — Junior Associates", org: "State Bank of India", vacancies: "13,735 posts", qual: "Graduate", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "sbi.co.in", exp: "Freshers welcome" },
+        { cat: "banking", post: "SBI Clerk — Junior Associates", org: "State Bank of India", vacancies: "13,735 posts", qual: "Graduate", loc: "All India", posted: "2026-11-30", last: "2026-12-26", site: "sbi.co.in", url: "https://sbi.co.in/web/careers", exp: "Freshers welcome" },
         { cat: "banking", post: "RBI Assistant 2026", org: "Reserve Bank of India", vacancies: "450 posts", qual: "Graduate · 50% marks", loc: "All India", posted: "2026-11-27", last: "2026-12-18", site: "rbi.org.in", exp: "Freshers welcome" },
         { cat: "banking", post: "IBPS RRB Clerk — Office Assistant", org: "Institute of Banking Personnel Selection · Regional Rural Banks", vacancies: "8,023 posts", qual: "Graduate", loc: "All India", posted: "2026-11-26", last: "2026-12-08", site: "ibps.in", exp: "Freshers welcome" },
 
         /* ---- Railway ---- */
-        { cat: "railway", post: "RRB NTPC (Graduate) 2026", org: "Railway Recruitment Board · Goods Guard / Sr. Clerk / CA", vacancies: "11,558 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
-        { cat: "railway", post: "RRB Group D — Level 1 Posts", org: "Railway Recruitment Board · Track Maintainer / Assistant Pointsman", vacancies: "32,438 posts", qual: "10th pass / ITI", loc: "All India", posted: "2026-11-30", last: "2027-01-22", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
-        { cat: "railway", post: "RRB ALP — Assistant Loco Pilot", org: "Railway Recruitment Board", vacancies: "18,799 posts", qual: "ITI / Diploma", loc: "All India", posted: "2026-11-28", last: "2026-12-19", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
-        { cat: "railway", post: "RRB Technician Grade I & III", org: "Railway Recruitment Board", vacancies: "9,144 posts", qual: "ITI", loc: "All India", posted: "2026-11-26", last: "2026-12-09", site: "rrbcdg.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB NTPC (Graduate) 2026", org: "Railway Recruitment Board · Goods Guard / Sr. Clerk / CA", vacancies: "11,558 posts", qual: "Graduate", loc: "All India", posted: "2026-12-01", last: "2026-12-27", site: "rrbcdg.gov.in", url: "https://rrbapply.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB Group D — Level 1 Posts", org: "Railway Recruitment Board · Track Maintainer / Assistant Pointsman", vacancies: "32,438 posts", qual: "10th pass / ITI", loc: "All India", posted: "2026-11-30", last: "2027-01-22", site: "rrbcdg.gov.in", url: "https://rrbapply.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB ALP — Assistant Loco Pilot", org: "Railway Recruitment Board", vacancies: "18,799 posts", qual: "ITI / Diploma", loc: "All India", posted: "2026-11-28", last: "2026-12-19", site: "rrbcdg.gov.in", url: "https://rrbapply.gov.in", exp: "Freshers welcome" },
+        { cat: "railway", post: "RRB Technician Grade I & III", org: "Railway Recruitment Board", vacancies: "9,144 posts", qual: "ITI", loc: "All India", posted: "2026-11-26", last: "2026-12-09", site: "rrbcdg.gov.in", url: "https://rrbapply.gov.in", exp: "Freshers welcome" },
 
         /* ---- Teaching ---- */
         { cat: "teaching", post: "CTET February 2027 — Paper I & II", org: "CBSE · Central Teacher Eligibility Test", vacancies: "Eligibility test", qual: "12th / Graduate + B.Ed", loc: "All India", posted: "2026-12-01", last: "2026-12-17", site: "ctet.nic.in", exp: "Freshers welcome" },
@@ -558,7 +568,7 @@ Minimum version required to store current data is: `+i+`.
         { cat: "teaching", post: "EMRS Teaching Staff 2026", org: "Eklavya Model Residential Schools · NESTS", vacancies: "7,267 posts", qual: "Graduate + B.Ed", loc: "All India", posted: "2026-11-26", last: "2026-12-23", site: "emrs.tribal.gov.in", exp: "Freshers welcome" },
 
         /* ---- IT & Software (Private) ---- */
-        { cat: "it", post: "Data Analyst — Fresher", org: "Tata Consultancy Services", vacancies: "Multiple openings", qual: "Graduate · SQL, Excel", loc: "Hyderabad", posted: "2026-12-02", last: "2026-12-31", site: "tcs.com/careers", exp: "Freshers welcome", salary: "₹4–6.5 LPA", mode: "Hybrid" },
+        { cat: "it", post: "Data Analyst — Fresher", org: "Tata Consultancy Services", vacancies: "Multiple openings", qual: "Graduate · SQL, Excel", loc: "Hyderabad", posted: "2026-12-02", last: "2026-12-31", site: "tcs.com/careers", url: "https://nextstep.tcs.com", exp: "Freshers welcome", salary: "₹4–6.5 LPA", mode: "Hybrid" },
         { cat: "it", post: "Software Developer — Java / Spring", org: "Infosys", vacancies: "Multiple openings", qual: "B.E. / B.Tech", loc: "Pune", posted: "2026-12-01", last: "2026-12-28", site: "infosys.com/careers", exp: "1–3 yrs experience", salary: "₹6–9 LPA", mode: "Office" },
         { cat: "it", post: "Frontend Developer — React", org: "Zerodha", vacancies: "2 openings", qual: "B.Tech / Portfolio", loc: "Bengaluru", posted: "2026-11-30", last: "2026-12-20", site: "zerodha.com/careers", exp: "2+ yrs experience", salary: "₹12–18 LPA", mode: "Work from home" },
         { cat: "it", post: "Data Scientist — ML Models", org: "Flipkart", vacancies: "5 openings", qual: "B.Tech / M.Tech · Python, ML", loc: "Bengaluru", posted: "2026-11-28", last: "2026-12-18", site: "flipkartcareers.com", exp: "3+ yrs experience", salary: "₹18–28 LPA", mode: "Hybrid" },
@@ -573,15 +583,54 @@ Minimum version required to store current data is: `+i+`.
       function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
       function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
-      /* Playlist: categories in order, newest first inside each category */
+      /* Playlist: categories in order, newest first inside each category.
+         Built from the fetched jobs/*.json data — EMBEDDED_JOBS only for a
+         category whose file could not be loaded. */
       var PLAYLIST = [];
-      CATS.forEach(function (c) {
-        JOBS.filter(function (j) { return j.cat === c.id; })
-          .sort(function (a, b) { return parseD(b.posted) - parseD(a.posted); })
-          .forEach(function (j) { PLAYLIST.push(j); });
-      });
       var counts = {};
-      PLAYLIST.forEach(function (j) { counts[j.cat] = (counts[j.cat] || 0) + 1; });
+      function buildPlaylist(jobsByCat, allowFallback) {
+        PLAYLIST = [];
+        counts = {};
+        CATS.forEach(function (c) {
+          var list = (jobsByCat[c.id] || [])
+            .filter(function (j) { return j && j.cat === c.id; })
+            .sort(function (a, b) { return parseD(b.posted) - parseD(a.posted); });
+          counts[c.id] = list.length;
+          list.forEach(function (j) { PLAYLIST.push(j); });
+        });
+        if (!PLAYLIST.length && allowFallback) {
+          /* Every file loaded but all came back empty or unusable: fall
+             back to the embedded copy wholesale rather than a blank frame. */
+          var fb = {};
+          CATS.forEach(function (c) { fb[c.id] = EMBEDDED_JOBS; });
+          buildPlaylist(fb, false);
+        }
+      }
+
+      /* Fetch one category's JSON file — always the latest copy: a ?t=
+         cache-buster plus cache:"no-store", so neither the browser nor any
+         intermediary can serve a stale file. Any failure (missing file,
+         bad JSON, 5s timeout) falls back to the embedded list for THIS
+         category only; the other categories still use their fetched files. */
+      function loadCategoryJobs(cat) {
+        if (typeof fetch !== "function") return Promise.resolve(EMBEDDED_JOBS);
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+        function done(list) { if (timer) clearTimeout(timer); return list; }
+        return fetch("jobs/" + cat.id + ".json?t=" + Date.now(), {
+          cache: "no-store",
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          if (!res.ok) throw new Error("jobs/" + cat.id + ".json: HTTP " + res.status);
+          return res.json();
+        }).then(function (data) {
+          if (!Array.isArray(data)) throw new Error("jobs/" + cat.id + ".json: not a JSON array");
+          data.forEach(function (j) { if (j && !j.cat) j.cat = cat.id; });
+          return done(data);
+        }).catch(function () {
+          return done(EMBEDDED_JOBS);
+        });
+      }
 
       /* ================= RENDER: featured ================= */
       var featuredEl = document.getElementById("featured");
@@ -725,18 +774,33 @@ Minimum version required to store current data is: `+i+`.
          regardless; the same tick also drives the progress bar. */
       var pfillEl = document.getElementById("pfill");
       function goTo(i) {
+        if (!PLAYLIST.length) return;
         idx = ((i % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
         startedAt = Date.now();
         renderFeatured();
         pfillEl.style.width = "0%";
       }
-      setInterval(function () {
+      function rotationTick() {
+        if (!PLAYLIST.length) return;
         var elapsed = Date.now() - startedAt;
         if (elapsed >= DURATION) { goTo(idx + 1); return; }
         pfillEl.style.width = Math.min(100, (elapsed / DURATION) * 100) + "%";
-      }, 100);
+      }
 
-      renderFeatured();
+      /* ================= START — load the JSON files, then go live ======
+         All five category files are fetched in parallel; the show starts
+         once every fetch has settled (loaded or fallen back), so the
+         playlist, the chip counts and "Job X of Y" all come from the
+         fetched data. */
+      Promise.all(CATS.map(loadCategoryJobs)).then(function (results) {
+        var jobsByCat = {};
+        CATS.forEach(function (c, i) { jobsByCat[c.id] = results[i]; });
+        buildPlaylist(jobsByCat, true);
+        idx = 0;
+        startedAt = Date.now();
+        renderFeatured();
+        setInterval(rotationTick, 100);
+      });
     </script>
   </body>
 </html>
