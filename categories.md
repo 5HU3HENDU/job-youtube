@@ -42,10 +42,11 @@ Support, Product, Design/UX, Engineering, Healthcare, Teaching
 - **name** — the label shown on the category chip.
 - **label** — Remote, Government, or Functional. Government subcategories
   share the Government label; functional categories share Functional.
-- **cutoff** — how far back a job still counts as fresh. A job posted more
-  than this many days ago drops out of the rotation, even if its last date
-  hasn't passed. 7 days for all categories for now; revisitable per
-  category later.
+- **cutoff** — how far back a job still counts as fresh for ordering and
+  the NEW badge. A job stays in the rotation as long as its last date
+  hasn't passed — the last date is the hard rule, not the posted date
+  (decided 2 Dec 2026: validity governs). 7 days for all categories for
+  now; revisitable per category later.
 - **refresh** — how often the category's jobs get re-checked against its
   sources. Government categories are notification-driven (new openings
   arrive in bursts), so 30 minutes is enough. Remote and functional
