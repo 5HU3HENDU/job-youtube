@@ -126,6 +126,7 @@ are not sources.)
 | Himalayas | remote | https://himalayas.app/jobs/countries/india/analyst | Remote Analyst jobs hiring in India |
 | We Work Remotely | remote | https://weworkremotely.com | Remote job search |
 | Remotive | remote | https://remotive.com | 140,000+ fully remote jobs from vetted companies, refreshed hourly; free view shows only a fraction (0.4%) — full access is paid |
+| Real Work From Anywhere | remote | https://www.realworkfromanywhere.com | Curated board for 100% worldwide-remote jobs (no US-only/EU-only surprises); free, no account; Apply goes straight to the employer's application page |
 
 ## ATS / recruitment software (Indian market)
 
