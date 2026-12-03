@@ -1,1 +1,105 @@
-[{"cat":"banking","exp":"1 yr experience","last":"2026-12-20","loc":"All India","org":"State Bank of India","post":"Rajbhasha Adhikari — SCO Advt. CRPD/SCO/2026-27/32","posted":"2026-11-30","qual":"Master's in Hindi/English","site":"sbi.bank.in","url":"https://sbi.bank.in/web/careers/current-openings","vacancies":"21 posts"},{"cat":"banking","exp":"3–6 yrs experience","last":"2026-12-10","loc":"Mumbai","org":"State Bank of India","post":"Data Scientist — SCO Advt. CRPD/SCO/2026-27/31","posted":"2026-11-20","qual":"B.E./B.Tech in CS/IT or related","site":"sbi.bank.in","url":"https://sbi.bank.in/web/careers/current-openings","vacancies":"20 posts"},{"cat":"banking","last":"2026-12-11","loc":"All India","org":"India Exim Bank","post":"Management Trainee & Manager (HRM) — Advt. HRM/MT/M/2026-27/05","posted":"2026-11-12","qual":"Graduate + PG, 60% marks","site":"eximbankindia.in","url":"https://www.eximbankindia.in/careers","vacancies":"120 posts"},{"cat":"banking","exp":"Freshers welcome","last":"2026-12-11","loc":"All India","org":"Small Industries Development Bank of India","post":"Officers Grade 'A' & Grade 'B' — Advt. 8/2026-27","posted":"2026-11-21","qual":"Graduate","site":"sidbi.in","url":"https://www.sidbi.in/en/careers/careerdetails/sidbi-invites-applications-for-recruitment-of-officers-in-grade-a-and-grade-b-general-and-specialist-stream-2026-27","vacancies":"68 posts"},{"cat":"banking","exp":"15–20 yrs experience","last":"2026-12-03","loc":"Mumbai","org":"State Bank of India","post":"General Manager & Head (CSTRA) — Advt. CRPD/SCO/2026-27/36","posted":"2026-11-19","qual":"B.E./B.Tech / MCA / M.Sc.","site":"sbi.bank.in","url":"https://recruitment.sbi.bank.in/crpd-sco-2026-27-36/apply","vacancies":"1 post"}]
+[
+  {
+    "cat": "banking",
+    "exp": "1 yr experience",
+    "last": "2026-12-20",
+    "loc": "All India",
+    "org": "State Bank of India",
+    "post": "Rajbhasha Adhikari — SCO Advt. CRPD/SCO/2026-27/32",
+    "posted": "2026-11-30",
+    "qual": "Master's in Hindi/English",
+    "site": "sbi.bank.in",
+    "url": "https://sbi.bank.in/web/careers/current-openings",
+    "vacancies": "21 posts"
+  },
+  {
+    "cat": "banking",
+    "exp": "3–6 yrs experience",
+    "last": "2026-12-10",
+    "loc": "Mumbai",
+    "org": "State Bank of India",
+    "post": "Data Scientist — SCO Advt. CRPD/SCO/2026-27/31",
+    "posted": "2026-11-20",
+    "qual": "B.E./B.Tech in CS/IT or related",
+    "site": "sbi.bank.in",
+    "url": "https://sbi.bank.in/web/careers/current-openings",
+    "vacancies": "20 posts"
+  },
+  {
+    "cat": "banking",
+    "last": "2026-12-11",
+    "loc": "All India",
+    "org": "India Exim Bank",
+    "post": "Management Trainee & Manager (HRM) — Advt. HRM/MT/M/2026-27/05",
+    "posted": "2026-11-12",
+    "qual": "Graduate + PG, 60% marks",
+    "site": "eximbankindia.in",
+    "url": "https://www.eximbankindia.in/careers",
+    "vacancies": "120 posts"
+  },
+  {
+    "cat": "banking",
+    "exp": "Freshers welcome",
+    "last": "2026-12-11",
+    "loc": "All India",
+    "org": "Small Industries Development Bank of India",
+    "post": "Officers Grade 'A' & Grade 'B' — Advt. 8/2026-27",
+    "posted": "2026-11-21",
+    "qual": "Graduate",
+    "site": "sidbi.in",
+    "url": "https://www.sidbi.in/en/careers/careerdetails/sidbi-invites-applications-for-recruitment-of-officers-in-grade-a-and-grade-b-general-and-specialist-stream-2026-27",
+    "vacancies": "68 posts"
+  },
+  {
+    "cat": "banking",
+    "exp": "15–20 yrs experience",
+    "last": "2026-12-03",
+    "loc": "Mumbai",
+    "org": "State Bank of India",
+    "post": "General Manager & Head (CSTRA) — Advt. CRPD/SCO/2026-27/36",
+    "posted": "2026-11-19",
+    "qual": "B.E./B.Tech / MCA / M.Sc.",
+    "site": "sbi.bank.in",
+    "url": "https://recruitment.sbi.bank.in/crpd-sco-2026-27-36/apply",
+    "vacancies": "1 post"
+  },
+  {
+    "cat": "banking",
+    "exp": "5–10 yrs commissioned service",
+    "last": "2026-12-12",
+    "loc": "All India",
+    "org": "State Bank of India",
+    "post": "Manager (Security) & Deputy Manager (Security) — SCO Advt. CRPD/SCO/2026-27/28",
+    "posted": "2026-11-04",
+    "qual": "Graduate + ex-serviceman officer",
+    "site": "sbi.bank.in",
+    "url": "https://sbi.bank.in/web/careers/current-openings",
+    "vacancies": "60 posts"
+  },
+  {
+    "cat": "banking",
+    "exp": "2–8 yrs experience",
+    "last": "2026-12-15",
+    "loc": "All India",
+    "org": "Punjab & Sind Bank",
+    "post": "Specialist Officers — Manager / Senior Manager / Chief Manager (Lateral Recruitment)",
+    "posted": "2026-12-01",
+    "qual": "Graduate/PG (post-wise)",
+    "site": "punjabandsind.bank.in",
+    "url": "https://punjabandsind.bank.in",
+    "vacancies": "171 posts"
+  },
+  {
+    "cat": "banking",
+    "exp": "1–5 yrs experience",
+    "last": "2026-12-07",
+    "loc": "All India",
+    "org": "National Bank for Agriculture and Rural Development",
+    "post": "Junior & Senior Project Associate — Advt. 05 (FSDD, Contract)",
+    "posted": "2026-11-21",
+    "qual": "Graduate in Agriculture (55%)",
+    "site": "nabard.org",
+    "url": "https://www.nabard.org",
+    "vacancies": "24 posts"
+  }
+]
