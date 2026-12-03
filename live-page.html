@@ -250,15 +250,16 @@
         margin: 0;
       }
       .org-line {
-        font-size: 2.05cqw;
-        font-weight: 600;
+        font-size: 2.2cqw;
+        font-weight: 700;
         color: #344054;
         margin-top: 0;
         line-height: 1.15;
       }
-      /* Details band: one row of three facts + the dates stack (Date posted /
-         days left / Last Date to Apply, one below another) — sized to fit
-         inside the frame so it never spills into the apply row below */
+      /* Details band: one row of facts — three columns, four when the job
+         has a last date (Last date to apply joins the row, with its
+         days-left line under it). Every column is vertically centred in
+         the band, so a one-line fact sits mid-row against a two-line one. */
       .details {
         display: flex;
         gap: 2cqw;
@@ -266,7 +267,7 @@
         padding-top: 0.65cqw;
       }
       .details-grid {
-        flex: 1.6;
+        flex: 1;
         min-height: 0;
         min-width: 0;
         display: grid;
@@ -274,17 +275,26 @@
         gap: 0 1.8cqw;
         align-content: center;
       }
+      .details-grid.has-last {
+        grid-template-columns: 0.8fr 1.4fr 0.7fr 1.7fr;
+      }
+      .detail {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+      }
       .detail .d-label {
-        font-size: 1.38cqw;
-        font-weight: 700;
+        font-size: 1.5cqw;
+        font-weight: 800;
         letter-spacing: 0.13em;
         line-height: 1.15;
         text-transform: uppercase;
-        color: #98a2b3;
+        color: #667085;
       }
       .detail .d-value {
         font-size: 2.45cqw;
-        font-weight: 700;
+        font-weight: 800;
         line-height: 1.12;
         margin-top: 0.28cqw;
         /* Never more than 2 lines: a long value (e.g. a 4-line
@@ -296,55 +306,16 @@
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
-      /* Dates stack: the three date facts together in one panel, one below
-         another — Date posted, days left, Last Date to Apply */
-      .dates-stack {
-        flex: 1;
-        min-width: 0;
-        background: #fef3f2;
-        border: 1.5px solid #fecdca;
-        border-radius: 0.8cqw;
-        padding: 0.36cqw 1.3cqw;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.24cqw;
-      }
-      .dates-row {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 1cqw;
-        min-width: 0;
-      }
-      .dates-row + .dates-row {
-        border-top: 1px solid #fecdca;
-        padding-top: 0.24cqw;
-      }
-      .dates-label {
-        font-size: 1.2cqw;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        line-height: 1.15;
-        text-transform: uppercase;
-        color: #b42318;
-        white-space: nowrap;
-      }
-      .dates-value {
-        font-size: 1.5cqw;
+      /* Days-left line under the last-date value — red while urgent,
+         green once more than 10 days remain */
+      .detail .d-sub {
+        font-size: 1.9cqw;
         font-weight: 800;
         line-height: 1.1;
-        color: #7a271a;
-        white-space: nowrap;
+        margin-top: 0.2cqw;
+        color: #b42318;
       }
-      .dates-left {
-        font-size: 2.05cqw;
-        font-weight: 800;
-        line-height: 1.05;
-        color: #d92d20;
-        white-space: nowrap;
-      }
-      .dates-left.ok { color: #027a48; }
+      .detail .d-sub.ok { color: #027a48; }
       .badges {
         display: flex;
         align-items: center;
@@ -356,10 +327,10 @@
          own reserved row and can never be overlapped by a long field. */
       .featured > .badges { flex: none; }
       .badge {
-        font-size: 1.45cqw;
+        font-size: 1.9cqw;
         font-weight: 700;
         line-height: 1.15;
-        padding: 0.36cqw 1.1cqw;
+        padding: 0.5cqw 1.3cqw;
         border-radius: 99px;
         background: #eef4ff;
         color: #175cd3;
@@ -385,7 +356,34 @@
         letter-spacing: 0.16em;
         line-height: 1.15;
         text-transform: uppercase;
-        color: #98a2b3;
+        color: #667085;
+      }
+      /* Date posted, middle block of the apply row: plain big text, no
+         panel — the date itself is the same size as the apply line */
+      .posted-block {
+        flex: none;
+        min-width: 0;
+      }
+      .posted-label {
+        font-size: 1.35cqw;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        line-height: 1.15;
+        text-transform: uppercase;
+        color: #667085;
+      }
+      .posted-value {
+        font-size: 4.06cqw;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #101828;
+        white-space: nowrap;
+      }
+      .posted-age {
+        font-size: 2.1cqw;
+        font-weight: 700;
+        line-height: 1.15;
+        color: #667085;
       }
       .apply-site {
         font-size: 4.15cqw;
@@ -488,17 +486,16 @@
         .post-title { font-size: 3.95cqw; margin: 0; }
         .org-line { font-size: 1.98cqw; margin: 0; }
         .details { padding-top: 0.65cqw; gap: 1.5cqw; }
-        .detail .d-label { font-size: 1.3cqw; }
+        .detail .d-label { font-size: 1.4cqw; }
         .detail .d-value { font-size: 2.3cqw; margin-top: 0.25cqw; }
-        .dates-stack { padding: 0.32cqw 1.05cqw; gap: 0.22cqw; }
-        .dates-row + .dates-row { padding-top: 0.22cqw; }
-        .dates-label { font-size: 1.15cqw; }
-        .dates-value { font-size: 1.46cqw; }
-        .dates-left { font-size: 2cqw; }
-        .badge { font-size: 1.4cqw; padding: 0.36cqw 0.95cqw; }
+        .detail .d-sub { font-size: 1.8cqw; }
+        .badge { font-size: 1.8cqw; padding: 0.44cqw 1.1cqw; }
         .apply-row { padding-top: 0.75cqw; gap: 1.5cqw; }
         .apply-label { font-size: 1.28cqw; }
         .apply-site { font-size: 3.9cqw; }
+        .posted-label { font-size: 1.28cqw; }
+        .posted-value { font-size: 3.9cqw; }
+        .posted-age { font-size: 2cqw; }
         .qr-box { padding: 0.32cqw; }
         .qr-box canvas { width: 10.5cqw !important; height: 10.5cqw !important; }
         .qr-error { width: 10.5cqw; height: 10.5cqw; }
@@ -595,7 +592,7 @@ Minimum version required to store current data is: `+i+`.
       function parseD(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
       function ordinal(n) { var s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
       function fmtD(d) { return ordinal(d.getDate()) + " " + MONTHS[d.getMonth()] + ", " + d.getFullYear(); }
-      function fmtPosted(d) { var age = daysBetween(d, todayStart()); var rel = age <= 0 ? "today" : age === 1 ? "1 day ago" : age + " days ago"; return fmtD(d) + " (" + rel + ")"; }
+      function fmtPostedParts(d) { var age = daysBetween(d, todayStart()); var rel = age <= 0 ? "today" : age === 1 ? "1 day ago" : age + " days ago"; return { date: fmtD(d), rel: rel }; }
       function todayStart() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
       function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
       function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -691,15 +688,19 @@ Minimum version required to store current data is: `+i+`.
         var job = PLAYLIST[idx];
         var cat = catById(job.cat);
         var now = todayStart();
-        /* Rolling jobs have no last date: the stack shows Date posted only.
-           Jobs with a last date show the full stack (posted / days left /
-           last date). Validity is shown only where it exists. */
+        /* Rolling jobs have no last date: the facts row shows three
+           columns and the apply row shows Date posted only. Jobs with a
+           last date add a fourth facts column (last date + days left). */
         var hasLast = !!(job.last && String(job.last).trim());
         var left = hasLast ? daysBetween(now, parseD(job.last)) : 0;
         var leftTxt, leftCls;
         if (left <= 0) { leftTxt = "Last day today"; leftCls = ""; }
         else if (left === 1) { leftTxt = "1 day left"; leftCls = ""; }
         else { leftTxt = left + " days left"; leftCls = left > 10 ? "ok" : ""; }
+        /* Date posted goes in the apply row now, as plain big text — the
+           pink dates panel is gone. A job with a last date shows it as a
+           fourth facts column, with its days-left line under it. */
+        var posted = fmtPostedParts(parseD(job.posted));
 
         /* position inside its category */
         var inCat = PLAYLIST.filter(function (j) { return j.cat === job.cat; });
@@ -723,16 +724,12 @@ Minimum version required to store current data is: `+i+`.
           '<h1 class="post-title">' + esc(job.post) + "</h1>" +
           '<div class="org-line">' + esc(job.org) + "</div>" +
           '<div class="details">' +
-            '<div class="details-grid">' +
+            '<div class="details-grid' + (hasLast ? " has-last" : "") + '">' +
               '<div class="detail"><div class="d-label">Vacancies</div><div class="d-value">' + esc(job.vacancies || "") + "</div></div>" +
               '<div class="detail"><div class="d-label">Qualification</div><div class="d-value">' + esc(job.qual || "") + "</div></div>" +
               '<div class="detail"><div class="d-label">Location</div><div class="d-value">' + esc(job.loc || "") + "</div></div>" +
-            "</div>" +
-            '<div class="dates-stack">' +
-              '<div class="dates-row"><span class="dates-label">Date posted</span><span class="dates-value">' + fmtPosted(parseD(job.posted)) + '</span></div>' +
               (hasLast
-                ? '<div class="dates-row"><span class="dates-left ' + leftCls + '">' + leftTxt + '</span></div>' +
-                  '<div class="dates-row"><span class="dates-label">Last date to apply</span><span class="dates-value">' + fmtD(parseD(job.last)) + '</span></div>'
+                ? '<div class="detail"><div class="d-label">Last date to apply</div><div class="d-value">' + fmtD(parseD(job.last)) + '</div><div class="d-sub ' + leftCls + '">' + leftTxt + "</div></div>"
                 : "") +
             "</div>" +
           "</div>" +
@@ -741,6 +738,11 @@ Minimum version required to store current data is: `+i+`.
             '<div class="apply-main">' +
               '<div class="apply-label">Apply at</div>' +
               '<div class="apply-site">' + esc(job.site) + "</div>" +
+            "</div>" +
+            '<div class="posted-block">' +
+              '<div class="posted-label">Date posted</div>' +
+              '<div class="posted-value">' + posted.date + "</div>" +
+              '<div class="posted-age">(' + posted.rel + ")</div>" +
             "</div>" +
             '<div class="qr-box" id="qrBox"><canvas id="qrCanvas" width="420" height="420" aria-label="QR code for ' + esc(job.site) + '"></canvas><div class="qr-error">QR could not be drawn — type the address</div></div>' +
           "</div>";
