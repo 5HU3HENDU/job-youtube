@@ -725,9 +725,9 @@ Minimum version required to store current data is: `+i+`.
           '<div class="org-line">' + esc(job.org) + "</div>" +
           '<div class="details">' +
             '<div class="details-grid' + (hasLast ? " has-last" : "") + '">' +
-              '<div class="detail"><div class="d-label">Vacancies</div><div class="d-value">' + esc(job.vacancies || "") + "</div></div>" +
-              '<div class="detail"><div class="d-label">Qualification</div><div class="d-value">' + esc(job.qual || "") + "</div></div>" +
-              '<div class="detail"><div class="d-label">Location</div><div class="d-value">' + esc(job.loc || "") + "</div></div>" +
+              '<div class="detail"><div class="d-label">Vacancies</div><div class="d-value">' + (job.vacancies ? esc(job.vacancies) : "&nbsp;") + "</div></div>" +
+              '<div class="detail"><div class="d-label">Qualification</div><div class="d-value">' + (job.qual ? esc(job.qual) : "&nbsp;") + "</div></div>" +
+              '<div class="detail"><div class="d-label">Location</div><div class="d-value">' + (job.loc ? esc(job.loc) : "&nbsp;") + "</div></div>" +
               (hasLast
                 ? '<div class="detail"><div class="d-label">Last date to apply</div><div class="d-value">' + fmtD(parseD(job.last)) + '</div><div class="d-sub ' + leftCls + '">' + leftTxt + "</div></div>"
                 : "") +
